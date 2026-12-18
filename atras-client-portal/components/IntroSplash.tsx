@@ -5,9 +5,9 @@ import { useEffect } from "react";
 import { Beams } from "./Beams";
 import { BrandLogo } from "./Logo";
 
-export const INTRO_MS = 3000;
+export const INTRO_MS = 1500;
 
-/** 3-second brand intro: glass bars sweep, logo resolves from blur, progress line. */
+/** 1.5-second brand intro: glass bars sweep, logo resolves from blur, progress line. */
 export function IntroSplash({ onDone }: { onDone: () => void }) {
   const reduce = useReducedMotion();
 
@@ -22,7 +22,7 @@ export function IntroSplash({ onDone }: { onDone: () => void }) {
       className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-night"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 1.02, filter: "blur(6px)" }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
     >
       <Beams />
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-600/25 blur-[110px]" />
@@ -36,7 +36,7 @@ export function IntroSplash({ onDone }: { onDone: () => void }) {
             style={{ width: `${5 + (i % 3) * 2.5}vw`, skewX: -14, left: 0 }}
             initial={{ x: "-20vw", opacity: 0 }}
             animate={{ x: "120vw", opacity: [0, 1, 1, 0] }}
-            transition={{ duration: 1.5, delay: 0.1 + i * 0.12, ease: [0.65, 0, 0.35, 1] }}
+            transition={{ duration: 0.75, delay: 0.05 + i * 0.06, ease: [0.65, 0, 0.35, 1] }}
           />
         ))}
 
@@ -44,21 +44,21 @@ export function IntroSplash({ onDone }: { onDone: () => void }) {
         className="relative flex flex-col items-center px-6"
         initial={reduce ? false : { opacity: 0, scale: 0.94, filter: "blur(14px)" }}
         animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-        transition={{ duration: 0.9, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.45, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
       >
         <BrandLogo tone="white" className="w-[min(420px,78vw)]" />
         <motion.div
           className="mt-8 flex items-center gap-3"
           initial={reduce ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 1.25 }}
+          transition={{ duration: 0.3, delay: 0.62 }}
         >
           <span className="h-px w-10 bg-gradient-to-r from-transparent to-sky-300" />
           <motion.span
             className="text-sm font-semibold uppercase text-white/90"
             initial={reduce ? false : { letterSpacing: "0.6em", opacity: 0 }}
             animate={{ letterSpacing: "0.32em", opacity: 1 }}
-            transition={{ duration: 0.9, delay: 1.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.45, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
           >
             PT Atras Client Portal
           </motion.span>
@@ -66,7 +66,7 @@ export function IntroSplash({ onDone }: { onDone: () => void }) {
         </motion.div>
       </motion.div>
 
-      {/* 3s progress line */}
+      {/* Progress line */}
       <div className="absolute bottom-10 left-1/2 h-[2px] w-40 -translate-x-1/2 overflow-hidden rounded-full bg-white/10">
         <motion.div
           className="h-full bg-gradient-to-r from-sky-300 to-white"
