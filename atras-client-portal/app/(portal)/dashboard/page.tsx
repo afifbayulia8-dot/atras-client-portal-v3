@@ -59,7 +59,7 @@ function Kpi({ i, icon: Icon, label, value, detail, onClick }: { i: number; icon
       <div className="min-w-0">
         <p className="font-semibold text-slate-500">{label}</p>
         <p className="mt-1 text-[26px] font-bold leading-tight tracking-tight text-ink tabular-nums">{value}</p>
-        <p className="mt-1 text-slate-500">{detail}</p>
+        <div className="mt-1 text-slate-500">{detail}</div>
       </div>
       <span className="tint grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-all duration-300 group-hover:-rotate-6 group-hover:scale-110">
         <Icon className="h-[18px] w-[18px]" />
@@ -86,10 +86,11 @@ export default function DashboardPage() {
     const pendingRFQ = db.rfqs.filter(
       (r) => (activeClientId === "all" ? isAdmin : r.clientId === activeClientId) && (r.status === "Submitted" || r.status === "Under Review")
     ).length;
-    const poTotal = com.filter((c) => c.kind === "po").reduce((s, c) => s + c.amount, 0);
+    // PO total = all POs that are not expired/cancelled (Active + Closed/fulfilled)
+    const poTotal = com.filter((c) => c.kind === "po" && c.validity !== "Expired").reduce((s, c) => s + c.amount, 0);
     const paid = com.filter((c) => c.kind === "invoice" && (c.paymentTerm === "100% Paid" || c.paymentTerm === "50% DP Paid")).reduce((s, c) => s + c.amount, 0);
     const dueCount = com.filter((c) => c.kind === "invoice" && (c.paymentTerm === "Unpaid" || c.paymentTerm === "Overdue" || c.paymentTerm === "50% DP Paid")).length;
-    return { active, avg, arrivals, openQuotes, pendingRFQ, outstanding: Math.max(0, poTotal - paid), dueCount };
+    return { active, avg, arrivals, openQuotes, pendingRFQ, poTotal, paid, outstanding: Math.max(0, poTotal - paid), dueCount };
   }, [db, projects, projectProgress, activeClientId, isAdmin]);
 
   const scopeName = activeClientId === "all" ? "All Clients" : clientName(activeClientId);
@@ -168,9 +169,22 @@ export default function DashboardPage() {
         <Kpi
           i={4}
           icon={Receipt}
-          label="Outstanding invoices"
-          value={<CountUp value={data.outstanding} format={(n) => idr(Math.round(n))} />}
-          detail={`${data.dueCount} invoice${data.dueCount === 1 ? "" : "s"} due`}
+          label="PO TOTAL"
+          value={<CountUp value={data.poTotal} format={(n) => idr(Math.round(n))} />}
+          detail={
+            <span className="mt-1.5 flex flex-col gap-1 text-xs">
+              <span className="flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-700" />
+                <span className="text-slate-500">Paid:</span>
+                <span className="font-semibold text-ink tabular-nums">{idr(data.paid)}</span>
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
+                <span className="text-slate-500">Outstanding:</span>
+                <span className="font-semibold text-amber-700 tabular-nums">{idr(data.outstanding)}</span>
+              </span>
+            </span>
+          }
           onClick={() => goTab("commercials")}
         />
       </div>
