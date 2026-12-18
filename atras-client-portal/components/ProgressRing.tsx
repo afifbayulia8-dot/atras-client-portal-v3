@@ -32,6 +32,13 @@ export function ProgressRing({ value, size = 120 }: { value: number; size?: numb
             <stop offset="1" stopColor="#7dd3fc" />
           </linearGradient>
         </defs>
+        <filter id="ringGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="2.2" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
         <circle cx="55" cy="55" r={r} fill="none" stroke="rgba(255,255,255,.2)" strokeWidth="8" />
         <motion.circle
           cx="55"
@@ -40,6 +47,7 @@ export function ProgressRing({ value, size = 120 }: { value: number; size?: numb
           fill="none"
           stroke="url(#ring)"
           strokeWidth="8"
+          filter="url(#ringGlow)"
           strokeLinecap="round"
           strokeDasharray={c}
           initial={{ strokeDashoffset: c }}

@@ -30,21 +30,6 @@ export function Beams({ className = "" }: { className?: string }) {
   );
 }
 
-/** V2 equalizer bars (music-client nod) used on hero banners. */
-export function Equalizer({ className = "" }: { className?: string }) {
-  return (
-    <div aria-hidden className={`pointer-events-none absolute bottom-0 right-4 flex h-44 items-end gap-2 opacity-60 sm:right-8 ${className}`}>
-      {Array.from({ length: 20 }).map((_, i) => (
-        <span
-          key={i}
-          className="w-2 origin-bottom animate-eq rounded-t-full bg-gradient-to-t from-sky-300/5 to-sky-200/80"
-          style={{ height: `${35 + ((i * 37) % 60)}%`, animationDelay: `${i * -0.17}s`, animationDuration: `${1.3 + ((i * 13) % 9) / 10}s` }}
-        />
-      ))}
-    </div>
-  );
-}
-
 /** Bright V2 app backdrop: soft drifting blobs + masked grid on #f2f6ff. */
 export function AppBackdrop() {
   return (
