@@ -2,7 +2,6 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Camera, FileCheck2, LineChart, Receipt } from "lucide-react";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { IntroSplash } from "@/components/IntroSplash";
@@ -29,11 +28,8 @@ function Gate() {
     >
       <Beams />
 
-      <header className="relative z-10 mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6">
-        <Wordmark tone="white" className="h-7" />
-        <Link href="/login" className="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-white/80 backdrop-blur transition hover:bg-white/10 hover:text-white active:scale-[0.98]">
-          Sign in
-        </Link>
+      <header className="relative z-10 mx-auto flex h-20 w-full max-w-6xl items-center px-6">
+        <Wordmark tone="white" className="h-11" />
       </header>
 
       <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-12">
@@ -41,9 +37,9 @@ function Gate() {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1, duration: 0.4 }}
-          className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-sky-300 backdrop-blur"
+          className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-sky-300"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-sky-300" /> PT Atras Client Portal
+          Client Portal
         </motion.p>
         <motion.h1
           initial={{ opacity: 0, y: 12 }}
@@ -53,14 +49,6 @@ function Gate() {
         >
           Every phase of your project, <span className="bg-gradient-to-r from-sky-300 to-white bg-clip-text text-transparent">in one place.</span>
         </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.26, duration: 0.5 }}
-          className="mt-5 max-w-xl text-base leading-relaxed text-white/65"
-        >
-          Follow progress, permits, site photos, documents and commercials from PT. Atras Teknologi Inovatif — updated as the work happens.
-        </motion.p>
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.34, duration: 0.5 }} className="mt-9">
           <button
             onClick={() => router.push("/login")}
