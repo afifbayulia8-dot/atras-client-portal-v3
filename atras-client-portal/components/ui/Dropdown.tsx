@@ -1,0 +1,54 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { cn } from "@/lib/utils";
+
+export function Dropdown({
+  open,
+  onClose,
+  children,
+  align = "left",
+  className,
+}: {
+  open: boolean;
+  onClose: () => void;
+  children: React.ReactNode;
+  align?: "left" | "right";
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const h = (e: MouseEvent) => {
+      if (ref.current && !ref.current.parentElement?.contains(e.target as Node)) onClose();
+    };
+    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.addEventListener("mousedown", h);
+    window.addEventListener("keydown", k);
+    return () => {
+      document.removeEventListener("mousedown", h);
+      window.removeEventListener("keydown", k);
+    };
+  }, [open, onClose]);
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          ref={ref}
+          initial={{ opacity: 0, y: -6, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -4, scale: 0.98 }}
+          transition={{ type: "spring", stiffness: 520, damping: 34 }}
+          className={cn(
+            "absolute top-full z-50 mt-2 origin-top rounded-xl border border-slate-200 bg-white shadow-pop",
+            align === "right" ? "right-0" : "left-0",
+            className
+          )}
+        >
+          {children}
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
