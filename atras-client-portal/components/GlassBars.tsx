@@ -1,0 +1,117 @@
+"use client";
+
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+
+/**
+ * Global "glass bars" click feedback.
+ * On every press of an interactive element, thin translucent glass bars sweep across
+ * the element's box (backdrop-blur + opacity, ~280ms). Rendered in a fixed overlay so it
+ * never affects layout. Disabled entirely when the user prefers reduced motion.
+ */
+const SELECTOR = [
+  "button:not(:disabled)",
+  "a[href]",
+  "[role=button]",
+  "[role=tab]",
+  "[role=switch]",
+  ".card-hover",
+  ".row-press",
+  "[data-glass]",
+].join(",");
+
+interface Burst {
+  id: number;
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+  radius: string;
+  dark: boolean;
+}
+
+const BARS = 4;
+const DURATION = 0.28;
+
+function isDark(el: Element) {
+  const [r = 255, g = 255, b = 255, a = 1] = (getComputedStyle(el).backgroundColor.match(/[\d.]+/g) ?? []).map(Number);
+  if (a < 0.3) return false;
+  return 0.299 * r + 0.587 * g + 0.114 * b < 120;
+}
+
+export function GlassBars() {
+  const reduce = useReducedMotion();
+  const [bursts, setBursts] = useState<Burst[]>([]);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    if (reduce) return;
+    const onDown = (e: PointerEvent) => {
+      if (e.button !== 0) return;
+      const target = e.target as Element | null;
+      const el = target?.closest?.(SELECTOR);
+      if (!el || el.closest("[data-no-glass]")) return;
+      const r = el.getBoundingClientRect();
+      if (r.width < 8 || r.height < 8 || r.width > window.innerWidth * 1.2) return;
+      const id = performance.now() + Math.random();
+      setBursts((b) => [
+        ...b.slice(-5),
+        { id, top: r.top, left: r.left, width: r.width, height: r.height, radius: getComputedStyle(el).borderRadius || "8px", dark: isDark(el) },
+      ]);
+      window.setTimeout(() => setBursts((b) => b.filter((x) => x.id !== id)), DURATION * 1000 + 120);
+    };
+    window.addEventListener("pointerdown", onDown, { capture: true, passive: true });
+    return () => window.removeEventListener("pointerdown", onDown, { capture: true });
+  }, [reduce]);
+
+  if (!mounted || reduce) return null;
+
+  return createPortal(
+    <div aria-hidden className="pointer-events-none fixed inset-0 z-[200]">
+      <AnimatePresence>
+        {bursts.map((b) => (
+          <motion.div
+            key={b.id}
+            className="absolute overflow-hidden"
+            style={{ top: b.top, left: b.left, width: b.width, height: b.height, borderRadius: b.radius }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: [0, 1, 0] }}
+            transition={{ duration: DURATION + 0.04, times: [0, 0.35, 1], ease: "easeOut" }}
+          >
+            {/* soft glass sheen over the whole element */}
+            <div
+              className="absolute inset-0 backdrop-blur-[1.5px]"
+              style={{ background: b.dark ? "rgba(255,255,255,0.08)" : "rgba(61,152,214,0.06)" }}
+            />
+            {/* thin glass bars sweeping left → right */}
+            {Array.from({ length: BARS }).map((_, i) => {
+              const w = Math.max(6, Math.min(18, b.width * 0.06));
+              return (
+                <motion.span
+                  key={i}
+                  className="absolute top-[-20%] h-[140%] backdrop-blur-[3px]"
+                  style={{
+                    width: w,
+                    left: 0,
+                    skewX: -18,
+                    background: b.dark
+                      ? "linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.38), rgba(255,255,255,0.05))"
+                      : "linear-gradient(180deg, rgba(140,198,238,0.10), rgba(61,152,214,0.28), rgba(140,198,238,0.10))",
+                    boxShadow: b.dark ? "inset 0 0 0 1px rgba(255,255,255,0.25)" : "inset 0 0 0 1px rgba(255,255,255,0.7)",
+                  }}
+                  initial={{ x: -w * 2, scaleX: 0.6, opacity: 0 }}
+                  animate={{ x: b.width + w * 2, scaleX: 1.15, opacity: [0, 1, 1, 0] }}
+                  transition={{ duration: DURATION, delay: i * 0.035, ease: [0.22, 1, 0.36, 1] }}
+                />
+              );
+            })}
+          </motion.div>
+        ))}
+      </AnimatePresence>
+    </div>,
+    document.body
+  );
+}

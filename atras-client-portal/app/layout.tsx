@@ -5,9 +5,8 @@ import "./globals.css";
 import { Providers } from "./providers";
 
 export const metadata: Metadata = {
-  title: "Client Portal — PT. Atras Teknologi Inovatif",
+  title: "PT Atras Client Portal",
   description: "Project tracking, permits, documentation and commercials for ATI clients.",
-  icons: { icon: "/favicon.svg" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -7,7 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { useScopedActivity, useStore } from "@/lib/store";
 import { cn, relTime } from "@/lib/utils";
-import { LogoMark } from "./Logo";
+import { LogoMark, Wordmark } from "./Logo";
 import { Dropdown } from "./ui/Dropdown";
 import { ConfirmDialog } from "./ui/Modal";
 
@@ -170,8 +170,8 @@ export function TopNav() {
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-3 px-4 sm:px-6">
         <Link href="/dashboard" className="flex shrink-0 items-center gap-2 transition active:scale-[0.97]">
-          <LogoMark className="h-7 w-7" />
-          <span className="hidden text-[13px] font-bold tracking-[0.12em] text-brand-900 lg:inline">PT. ATRAS</span>
+          <LogoMark className="h-7 lg:hidden" />
+          <Wordmark className="hidden h-6 lg:block" />
         </Link>
         <span className="hidden h-5 w-px bg-slate-200 sm:block" />
         <ClientSwitcher />

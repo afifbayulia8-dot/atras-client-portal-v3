@@ -1,23 +1,49 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-export function LogoMark({ className }: { className?: string }) {
+/** Shared Atras brand assets (transparent PNGs in /public/brand). */
+type Tone = "color" | "white";
+
+export function LogoMark({ className, tone = "color" }: { className?: string; tone?: Tone }) {
   return (
-    <svg viewBox="0 0 32 32" className={cn("h-7 w-7", className)} aria-hidden>
-      <rect width="32" height="32" rx="8" fill="#15338a" />
-      <path d="M9 23 16 8l7 15h-3.4L16 15.2 12.4 23z" fill="#fff" />
-      <rect x="13.2" y="19" width="5.6" height="2" rx="1" fill="#93b4fd" />
-    </svg>
+    <Image
+      src={tone === "white" ? "/brand/logo-mark-white.png" : "/brand/logo-mark.png"}
+      alt="Atras"
+      width={186}
+      height={256}
+      priority
+      className={cn("h-7 w-auto select-none", className)}
+      draggable={false}
+    />
   );
 }
 
-export function Wordmark({ className }: { className?: string }) {
+/** Icon + "atras" without tagline — for compact header. */
+export function Wordmark({ className, tone = "color" }: { className?: string; tone?: Tone }) {
   return (
-    <div className={cn("flex items-center gap-2.5", className)}>
-      <LogoMark />
-      <div className="leading-tight">
-        <div className="text-[13px] font-bold tracking-[0.14em] text-brand-900">PT ATRAS</div>
-        <div className="text-[10px] font-medium tracking-[0.2em] text-slate-500">TEKNOLOGI INOVATIF</div>
-      </div>
-    </div>
+    <Image
+      src={tone === "white" ? "/brand/wordmark-white.png" : "/brand/wordmark.png"}
+      alt="Atras"
+      width={720}
+      height={214}
+      priority
+      className={cn("h-7 w-auto select-none", className)}
+      draggable={false}
+    />
+  );
+}
+
+/** Full lockup with "PT. ATRAS TEKNOLOGI INOVATIF" tagline. */
+export function BrandLogo({ className, tone = "color" }: { className?: string; tone?: Tone }) {
+  return (
+    <Image
+      src={tone === "white" ? "/brand/logo-atras-white.png" : "/brand/logo-atras.png"}
+      alt="PT. Atras Teknologi Inovatif"
+      width={1200}
+      height={466}
+      priority
+      className={cn("h-auto w-48 select-none", className)}
+      draggable={false}
+    />
   );
 }

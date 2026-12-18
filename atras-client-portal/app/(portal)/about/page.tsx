@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Building, Cable, Globe, MapPin, Network, Server, ShieldCheck, Warehouse, Zap, Activity } from "lucide-react";
-import { Wordmark } from "@/components/Logo";
+import { BrandLogo } from "@/components/Logo";
 
 const CAPS = [
   { icon: Network, title: "Network Infrastructure", text: "LAN/WAN design, core & access switching, Wi-Fi planning and refresh projects." },
@@ -18,7 +18,7 @@ export default function AboutPage() {
     <div className="space-y-6">
       <motion.section initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="card relative overflow-hidden p-8">
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-100/60 blur-3xl" />
-        <Wordmark />
+        <BrandLogo className="w-56" />
         <h1 className="mt-6 max-w-2xl text-2xl font-semibold tracking-tight text-slate-900">
           System integrator for reliable, well-documented IT infrastructure.
         </h1>

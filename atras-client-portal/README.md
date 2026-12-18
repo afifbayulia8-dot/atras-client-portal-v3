@@ -1,8 +1,16 @@
-# ATI Client Portal (v4)
+# PT Atras Client Portal (v5)
 
 Client portal for **PT. Atras Teknologi Inovatif** — project tracking, indent items, permits, photo documentation, documents, commercials, RFQs and a timestamped activity log (`DD MMM YYYY, HH:mm WIB`). Initial client: **PT. Believe Music Indonesia**; multi-client ready.
 
 Built with Next.js 15 (App Router) · TypeScript · Tailwind CSS · Framer Motion · lucide-react.
+
+## v5 — Phase 1 (this commit)
+
+- **Brand**: transparent Atras logo assets in `public/brand/` (`logo-atras*.png`, `wordmark*.png`, `logo-mark*.png`) used via `components/Logo.tsx` across intro, gate, login and header. Palette tuned to the logo (navy `#1b3263`, accent `#3d98d6`).
+- **3-second intro** (`/`) with glass-bar sweep + Skip → **entry gate** with **"Track your project"** → `/login`.
+- **Replay Intro** link on `/login` (`/?intro=1`).
+- **Glass Bars click animation** (`components/GlassBars.tsx`): every press on buttons, links, tabs, cards and rows sweeps thin translucent glass bars (backdrop-blur, ~280 ms) with `scale-[0.98]` press. Fully disabled under `prefers-reduced-motion`.
+- All v4 features (dashboard, projects with 7 tabs, RFQ, client info, about, roles) are kept.
 
 ## Demo mode
 
