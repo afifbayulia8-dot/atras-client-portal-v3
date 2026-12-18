@@ -28,8 +28,8 @@ function Gate() {
     >
       <Beams />
 
-      <header className="relative z-10 mx-auto flex h-20 w-full max-w-6xl items-center px-6">
-        <Wordmark tone="white" className="h-11" />
+<header className="relative z-10 mx-auto flex h-28 w-full max-w-6xl items-center px-6">
+<Wordmark tone="white" className="!h-16" />
       </header>
 
       <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-12">
