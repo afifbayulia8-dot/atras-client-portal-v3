@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { IntroSplash } from "@/components/IntroSplash";
+import { Beams } from "@/components/Beams";
 import { Wordmark } from "@/components/Logo";
 import { useStore } from "@/lib/store";
 
@@ -21,14 +22,12 @@ function Gate() {
   return (
     <motion.div
       key="gate"
-      className="relative flex min-h-screen flex-col overflow-hidden bg-brand-950 text-white"
+      className="relative flex min-h-screen flex-col overflow-hidden bg-night text-white"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
     >
-      <div className="tech-grid absolute inset-0" />
-      <div className="pointer-events-none absolute -top-40 right-[-10%] h-[560px] w-[560px] rounded-full bg-accent-500/20 blur-[120px]" />
-      <div className="pointer-events-none absolute bottom-[-30%] left-[-10%] h-[520px] w-[520px] rounded-full bg-brand-600/40 blur-[120px]" />
+      <Beams />
 
       <header className="relative z-10 mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6">
         <Wordmark tone="white" className="h-7" />
@@ -42,17 +41,17 @@ function Gate() {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1, duration: 0.4 }}
-          className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent-300 backdrop-blur"
+          className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-sky-300 backdrop-blur"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-accent-400" /> PT Atras Client Portal
+          <span className="h-1.5 w-1.5 rounded-full bg-sky-300" /> PT Atras Client Portal
         </motion.p>
         <motion.h1
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.18, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl"
+          className="max-w-3xl text-4xl font-extrabold leading-[1.06] tracking-[-.04em] sm:text-6xl"
         >
-          Every phase of your project, <span className="text-accent-400">in one place.</span>
+          Every phase of your project, <span className="bg-gradient-to-r from-sky-300 to-white bg-clip-text text-transparent">in one place.</span>
         </motion.h1>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -65,7 +64,7 @@ function Gate() {
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.34, duration: 0.5 }} className="mt-9">
           <button
             onClick={() => router.push("/login")}
-            className="group inline-flex h-12 items-center gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-brand-900 shadow-[0_10px_40px_-10px_rgba(61,152,214,0.6)] transition hover:bg-brand-50 active:scale-[0.98]"
+            className="group relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-xl bg-white px-6 text-sm font-bold text-ink shadow-[0_10px_40px_-8px_rgba(125,211,252,0.55)] transition hover:-translate-y-0.5 hover:bg-brand-50 active:scale-[0.98]"
           >
             Track your project
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -79,9 +78,9 @@ function Gate() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.42 + i * 0.06, duration: 0.45 }}
-              className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-md"
+              className="rounded-2xl border border-white/10 bg-white/[0.05] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.08)] backdrop-blur-md transition hover:border-sky-300/30 hover:bg-white/[0.08]"
             >
-              <span className="inline-flex rounded-lg bg-accent-500/15 p-2 text-accent-300">
+              <span className="inline-flex rounded-lg bg-sky-300/10 p-2 text-sky-300 ring-1 ring-inset ring-sky-300/20">
                 <f.icon className="h-4 w-4" />
               </span>
               <div className="mt-3 text-sm font-semibold">{f.title}</div>
@@ -109,10 +108,10 @@ function Entry() {
     if (ready && user && !forceIntro) router.replace("/dashboard");
   }, [ready, user, forceIntro, router]);
 
-  if (!ready || (user && !forceIntro)) return <div className="min-h-screen bg-brand-950" />;
+  if (!ready || (user && !forceIntro)) return <div className="min-h-screen bg-night" />;
 
   return (
-    <div className="min-h-screen bg-brand-950">
+    <div className="min-h-screen bg-night">
       <AnimatePresence mode="wait">{phase === "intro" ? <IntroSplash key="intro" onDone={done} /> : <Gate key="gate" />}</AnimatePresence>
     </div>
   );
@@ -120,7 +119,7 @@ function Entry() {
 
 export default function Home() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-brand-950" />}>
+    <Suspense fallback={<div className="min-h-screen bg-night" />}>
       <Entry />
     </Suspense>
   );

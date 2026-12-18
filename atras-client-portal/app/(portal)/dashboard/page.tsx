@@ -1,12 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, ClipboardList, FolderKanban, Package, Plus, ShieldCheck } from "lucide-react";
+import { ClipboardList, FolderKanban, Package, Plus, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { ActivityFeed } from "@/components/ActivityFeed";
-import { PageHeader } from "@/components/PageHeader";
+import { Equalizer } from "@/components/Beams";
+import { CountUp, ProgressRing } from "@/components/ProgressRing";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ProjectFormModal } from "@/components/ProjectFormModal";
 import { Empty } from "@/components/ui/Empty";
@@ -39,17 +40,14 @@ function Kpi({
       onClick={onClick}
       className="card card-hover group flex flex-col p-4 text-left"
     >
-      <div className="flex items-center justify-between">
-        <span className="flex items-center gap-2 text-xs font-medium text-slate-500">
-          <span className="rounded-md bg-brand-50 p-1.5 text-brand-800">
-            <Icon className="h-3.5 w-3.5" />
-          </span>
-          {label}
+      <div className="flex items-start justify-between gap-2">
+        <span className="text-sm font-semibold text-slate-500">{label}</span>
+        <span className="tint grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-all duration-300 group-hover:-rotate-6 group-hover:scale-110">
+          <Icon className="h-[18px] w-[18px]" />
         </span>
-        <ArrowUpRight className="h-4 w-4 text-slate-300 transition group-hover:text-brand-700" />
       </div>
-      <div className="mt-3 text-2xl font-semibold tracking-tight text-slate-900 tabular-nums">{value}</div>
-      <div className="mt-0.5 text-xs text-slate-500">{sub}</div>
+      <div className="-mt-2 text-[26px] font-bold leading-tight tracking-tight text-ink tabular-nums">{value}</div>
+      <div className="mt-1 text-xs text-slate-500">{sub}</div>
       {children && <div className="mt-3">{children}</div>}
     </motion.button>
   );
@@ -99,21 +97,38 @@ export default function DashboardPage() {
 
   return (
     <div>
-      <PageHeader
-        eyebrow={scopeName}
-        title={`Hello, ${user?.name.split(" ")[0]}`}
-        subtitle="Here's the latest on your projects with PT. Atras Teknologi Inovatif."
-        actions={
-          isAdmin && (
-            <button onClick={() => setNewOpen(true)} className="btn btn-primary">
+      <motion.section
+        initial={{ opacity: 0, y: 18, scale: 0.985, filter: "blur(5px)" }}
+        animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className="relative isolate mb-5 flex min-h-[230px] flex-wrap items-end justify-between gap-6 overflow-hidden rounded-3xl bg-gradient-to-br from-brand-900 via-brand-800 to-brand-600 px-5 py-6 text-white shadow-[0_30px_70px_-30px_rgba(10,31,92,.8)] sm:px-7 sm:py-7 lg:px-8"
+      >
+        <Equalizer className="-z-10" />
+        <div className="min-w-0">
+          <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-300" /> {isAdmin ? "Admin workspace" : "Client workspace"}
+          </p>
+          <h1 className="text-[clamp(1.8rem,4vw,2.8rem)] font-extrabold leading-tight tracking-[-.03em]">{scopeName}</h1>
+          <p className="mt-2 max-w-md text-[15px] text-blue-100">
+            Welcome back, {user?.name.split(" ")[0]}. {stats.active} active project{stats.active === 1 ? "" : "s"} with PT. Atras Teknologi Inovatif.
+          </p>
+          {isAdmin && (
+            <button onClick={() => setNewOpen(true)} className="btn mt-5 bg-white text-ink shadow-[0_10px_26px_-10px_rgba(0,0,0,.5)] hover:-translate-y-0.5">
               <Plus className="h-4 w-4" /> New Project
             </button>
-          )
-        }
-      />
+          )}
+        </div>
+        <div className="flex items-center gap-4 rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-md">
+          <ProgressRing value={stats.overall} />
+          <div>
+            <p className="font-semibold">Overall progress</p>
+            <p className="mt-1 text-sm text-blue-100">Across {projects.length} project{projects.length === 1 ? "" : "s"}</p>
+          </div>
+        </div>
+      </motion.section>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Kpi i={0} icon={FolderKanban} label="Active Projects" value={stats.active} sub={`Overall completion ${stats.overall}%`} onClick={() => router.push("/projects")}>
+        <Kpi i={0} icon={FolderKanban} label="Active Projects" value={<CountUp value={stats.active} />} sub={`Overall completion ${stats.overall}%`} onClick={() => router.push("/projects")}>
           <Progress value={stats.overall} />
         </Kpi>
         <Kpi
@@ -122,7 +137,7 @@ export default function DashboardPage() {
           label="Indent Items"
           value={
             <>
-              {stats.delivered}
+              <CountUp value={stats.delivered} />
               <span className="text-base font-medium text-slate-400"> / {stats.totalItems}</span>
             </>
           }
@@ -131,12 +146,12 @@ export default function DashboardPage() {
         >
           <Progress value={stats.totalItems ? (stats.delivered / stats.totalItems) * 100 : 0} />
         </Kpi>
-        <Kpi i={2} icon={ShieldCheck} label="Permits" value={stats.activePermits} sub={`Active · ${stats.pendingPermits} pending approval`} onClick={() => goTab("permits")} />
+        <Kpi i={2} icon={ShieldCheck} label="Permits" value={<CountUp value={stats.activePermits} />} sub={`Active · ${stats.pendingPermits} pending approval`} onClick={() => goTab("permits")} />
         <Kpi
           i={3}
           icon={ClipboardList}
           label="Quotations & Payments"
-          value={stats.pendingRFQ + stats.openQuotes}
+          value={<CountUp value={stats.pendingRFQ + stats.openQuotes} />}
           sub={
             <>
               Pending RFQ/quotes · Paid {idr(stats.paid)}
@@ -149,10 +164,10 @@ export default function DashboardPage() {
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-5">
-        <section className="card p-4 lg:col-span-3">
+        <section className="card p-5 sm:p-6 lg:col-span-3">
           <div className="mb-3 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">Recent Activity</h2>
+              <h2 className="text-lg font-bold tracking-tight text-ink">Recent Activity</h2>
               <p className="text-xs text-slate-500">Timestamped log of every update, upload and comment (WIB).</p>
             </div>
           </div>
@@ -161,7 +176,7 @@ export default function DashboardPage() {
 
         <section className="lg:col-span-2">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-slate-900">Projects</h2>
+            <h2 className="text-lg font-bold tracking-tight text-ink">Your projects</h2>
             <div className="flex items-center gap-2">
               {isAdmin && (
                 <button onClick={() => setNewOpen(true)} className="btn btn-secondary btn-sm">

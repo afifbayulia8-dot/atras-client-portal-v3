@@ -67,6 +67,19 @@ export function GlassBars() {
     return () => window.removeEventListener("pointerdown", onDown, { capture: true });
   }, [reduce]);
 
+  /* V2 cursor glow on .glass surfaces */
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      const el = (e.target as Element | null)?.closest?.(".glass") as HTMLElement | null;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    document.addEventListener("pointermove", onMove, { passive: true });
+    return () => document.removeEventListener("pointermove", onMove);
+  }, [reduce]);
+
   if (!mounted || reduce) return null;
 
   return createPortal(
@@ -84,7 +97,7 @@ export function GlassBars() {
             {/* soft glass sheen over the whole element */}
             <div
               className="absolute inset-0 backdrop-blur-[1.5px]"
-              style={{ background: b.dark ? "rgba(255,255,255,0.08)" : "rgba(61,152,214,0.06)" }}
+              style={{ background: b.dark ? "rgba(255,255,255,0.08)" : "rgba(37,99,235,0.06)" }}
             />
             {/* thin glass bars sweeping left → right */}
             {Array.from({ length: BARS }).map((_, i) => {
@@ -99,7 +112,7 @@ export function GlassBars() {
                     skewX: -18,
                     background: b.dark
                       ? "linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.38), rgba(255,255,255,0.05))"
-                      : "linear-gradient(180deg, rgba(140,198,238,0.10), rgba(61,152,214,0.28), rgba(140,198,238,0.10))",
+                      : "linear-gradient(180deg, rgba(125,211,252,0.10), rgba(37,99,235,0.26), rgba(125,211,252,0.10))",
                     boxShadow: b.dark ? "inset 0 0 0 1px rgba(255,255,255,0.25)" : "inset 0 0 0 1px rgba(255,255,255,0.7)",
                   }}
                   initial={{ x: -w * 2, scaleX: 0.6, opacity: 0 }}

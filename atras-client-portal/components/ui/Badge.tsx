@@ -3,18 +3,19 @@ import { cn } from "@/lib/utils";
 const TONES: Record<string, string> = {
   slate: "bg-slate-100 text-slate-600 ring-slate-200",
   blue: "bg-brand-50 text-brand-800 ring-brand-200",
+  sky: "bg-sky-100 text-sky-900 ring-sky-300/70",
   green: "bg-emerald-50 text-emerald-700 ring-emerald-200",
   amber: "bg-amber-50 text-amber-700 ring-amber-200",
   red: "bg-red-50 text-red-700 ring-red-200",
   violet: "bg-violet-50 text-violet-700 ring-violet-200",
   cyan: "bg-cyan-50 text-cyan-700 ring-cyan-200",
-  navy: "bg-brand-900 text-white ring-brand-900",
+  navy: "bg-ink text-white ring-ink",
 };
 
 const STATUS_TONE: Record<string, keyof typeof TONES> = {
   // project
   Planning: "slate",
-  "In Progress": "blue",
+  "In Progress": "navy",
   "On Hold": "amber",
   Completed: "green",
   Archived: "slate",
@@ -23,13 +24,13 @@ const STATUS_TONE: Record<string, keyof typeof TONES> = {
   Blocked: "red",
   // indent
   Indented: "slate",
-  "In Transit": "amber",
+  "In Transit": "sky",
   Staging: "violet",
   Delivered: "cyan",
   Installed: "green",
   // permits
   Draft: "slate",
-  Submitted: "amber",
+  Submitted: "sky",
   Approved: "green",
   Expired: "red",
   Rejected: "red",
@@ -55,7 +56,7 @@ const STATUS_TONE: Record<string, keyof typeof TONES> = {
 
 export function Badge({ children, tone = "slate", className }: { children: React.ReactNode; tone?: keyof typeof TONES; className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ring-inset", TONES[tone], className)}>
+    <span className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ring-inset", TONES[tone], className)}>
       {children}
     </span>
   );

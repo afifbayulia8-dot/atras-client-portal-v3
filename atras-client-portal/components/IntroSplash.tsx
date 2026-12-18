@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect } from "react";
+import { Beams } from "./Beams";
 import { BrandLogo } from "./Logo";
 
 export const INTRO_MS = 3000;
@@ -18,13 +19,13 @@ export function IntroSplash({ onDone }: { onDone: () => void }) {
   return (
     <motion.div
       key="intro"
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-brand-950"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-night"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 1.02, filter: "blur(6px)" }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="tech-grid absolute inset-0" />
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[620px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-500/20 blur-[120px]" />
+      <Beams />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-600/25 blur-[110px]" />
 
       {/* Glass bars sweep */}
       {!reduce &&
@@ -52,23 +53,23 @@ export function IntroSplash({ onDone }: { onDone: () => void }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 1.25 }}
         >
-          <span className="h-px w-10 bg-gradient-to-r from-transparent to-accent-400" />
+          <span className="h-px w-10 bg-gradient-to-r from-transparent to-sky-300" />
           <motion.span
-            className="text-sm font-medium uppercase text-white/85"
+            className="text-sm font-semibold uppercase text-white/90"
             initial={reduce ? false : { letterSpacing: "0.6em", opacity: 0 }}
             animate={{ letterSpacing: "0.32em", opacity: 1 }}
             transition={{ duration: 0.9, delay: 1.3, ease: [0.22, 1, 0.36, 1] }}
           >
             PT Atras Client Portal
           </motion.span>
-          <span className="h-px w-10 bg-gradient-to-l from-transparent to-accent-400" />
+          <span className="h-px w-10 bg-gradient-to-l from-transparent to-sky-300" />
         </motion.div>
       </motion.div>
 
       {/* 3s progress line */}
       <div className="absolute bottom-10 left-1/2 h-[2px] w-40 -translate-x-1/2 overflow-hidden rounded-full bg-white/10">
         <motion.div
-          className="h-full bg-gradient-to-r from-accent-400 to-white"
+          className="h-full bg-gradient-to-r from-sky-300 to-white"
           initial={{ width: "0%" }}
           animate={{ width: "100%" }}
           transition={{ duration: INTRO_MS / 1000, ease: "linear" }}

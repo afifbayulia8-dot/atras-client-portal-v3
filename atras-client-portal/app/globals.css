@@ -2,33 +2,96 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ------------------------------------------------------------------ */
+/*  V2 visual language — bright glass surfaces on #f2f6ff, ink #0a1f5c */
+/* ------------------------------------------------------------------ */
 :root { color-scheme: light; }
-html, body { @apply bg-slate-50 text-slate-800 antialiased; }
+html, body { background: #f2f6ff; color: #0a1f5c; @apply antialiased; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #eaf0ff; }
+::-webkit-scrollbar-thumb { background: #b9ccf5; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #1d4ed8; }
 
 @layer components {
-  .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 h-9 text-sm font-medium transition-all duration-150 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40; }
-  .btn-primary { @apply bg-brand-800 text-white hover:bg-brand-900 shadow-sm; }
-  .btn-secondary { @apply bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 hover:border-slate-300; }
-  .btn-ghost { @apply text-slate-600 hover:bg-slate-100; }
-  .btn-danger { @apply bg-white text-red-600 border border-red-200 hover:bg-red-50; }
-  .btn-sm { @apply h-8 px-2.5 text-xs; }
-  .card { @apply bg-white border border-slate-200/80 rounded-xl shadow-card; }
-  .card-hover { @apply transition-all duration-150 hover:border-brand-200 hover:shadow-pop active:scale-[0.98] cursor-pointer; }
-  .input { @apply w-full h-9 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 placeholder:text-slate-400 transition focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/15; }
-  .textarea { @apply w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 transition focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/15; }
-  .label { @apply block text-xs font-medium text-slate-600 mb-1; }
-  .th { @apply text-left text-[11px] font-semibold uppercase tracking-wide text-slate-500 px-3 py-2.5 whitespace-nowrap; }
-  .td { @apply px-3 py-2.5 text-sm text-slate-700 align-middle; }
-  .row-press { @apply transition-all duration-150 hover:bg-brand-50/50 active:scale-[0.995] cursor-pointer; }
+  /* Glass card (V2 .glass) with cursor-follow glow */
+  .glass {
+    position: relative;
+    background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(255,255,255,.62));
+    border: 1px solid rgba(37,99,235,.12);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: 0 12px 36px -16px rgba(10,31,92,.28), inset 0 1px 0 #fff;
+    transition: border-color .35s, transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s;
+  }
+  .glass::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s;
+    background: radial-gradient(340px circle at var(--mx,50%) var(--my,50%), rgba(59,130,246,.14), transparent 62%);
+  }
+  .glass:hover::before { opacity: 1; }
+
+  .card { @apply glass rounded-2xl; }
+  .card-hover { @apply cursor-pointer active:scale-[0.98]; }
+  .card-hover:hover { transform: translateY(-4px); border-color: rgba(37,99,235,.35); box-shadow: 0 24px 48px -18px rgba(29,78,216,.45), inset 0 1px 0 #fff; }
+
+  .btn { @apply relative inline-flex h-10 select-none items-center justify-center gap-1.5 overflow-hidden rounded-xl px-4 text-sm font-semibold transition-all duration-300 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-600/20; }
+  .btn-primary { @apply bg-gradient-to-r from-brand-900 to-brand-700 text-white shadow-btn hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-10px_rgba(29,78,216,.75)]; }
+  .btn-primary::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-120%); background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%); }
+  .btn-primary:hover::after { animation: sheen .9s ease; }
+  .btn-secondary { @apply border border-brand-200 bg-white text-ink hover:border-brand-400 hover:bg-brand-50; }
+  .btn-ghost { @apply text-slate-600 hover:bg-brand-50 hover:text-ink; }
+  .btn-danger { @apply border border-red-200 bg-white text-red-600 hover:bg-red-50; }
+  .btn-sm { @apply h-8 rounded-lg px-2.5 text-xs; }
+
+  .input { @apply h-10 w-full rounded-xl border border-brand-200 bg-white px-3 text-sm text-ink outline-none transition placeholder:text-slate-400 focus:border-brand-700 focus:shadow-[0_0_0_4px_rgba(37,99,235,.14)]; }
+  .textarea { @apply w-full rounded-xl border border-brand-200 bg-white px-3 py-2 text-sm text-ink outline-none transition placeholder:text-slate-400 focus:border-brand-700 focus:shadow-[0_0_0_4px_rgba(37,99,235,.14)]; }
+  .label { @apply mb-1 block text-xs font-semibold text-slate-500; }
+  .th { @apply whitespace-nowrap px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500; }
+  .td { @apply px-3 py-3 align-middle text-sm text-slate-700; }
+  .row-press { @apply cursor-pointer transition-all duration-200 hover:bg-brand-50/70 active:scale-[0.995]; }
+  .tint { @apply bg-brand-50 text-[#0a2a80] ring-1 ring-inset ring-brand-200/70; }
+  .ink { color: #0a1f5c; }
 }
 
-.scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
-.scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+@keyframes sheen { from { transform: translateX(-120%); } to { transform: translateX(220%); } }
 
-@keyframes highlightFade { 0% { background-color: rgba(59,108,245,0.18); } 100% { background-color: transparent; } }
+.scrollbar-thin::-webkit-scrollbar { height: 5px; width: 5px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(37,99,235,.3); border-radius: 9999px; }
+.noscroll { scrollbar-width: none; }
+.noscroll::-webkit-scrollbar { display: none; }
+
+@keyframes highlightFade { 0% { background-color: rgba(37,99,235,0.18); } 100% { background-color: transparent; } }
 .highlight-flash { animation: highlightFade 2.4s ease-out; }
 
-/* Respect reduced-motion: no press scaling, transitions or keyframe animations */
+/* Dark intro / login backdrop: masked tech grid */
+.tech-grid {
+  background-image:
+    linear-gradient(rgba(125,180,255,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125,180,255,0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+}
+
+/* Moving light beams (intro, gate, login) */
+@keyframes beamSweep {
+  0% { transform: translateX(-30vw) rotate(var(--r, 18deg)); opacity: 0; }
+  15% { opacity: var(--o, .55); }
+  85% { opacity: var(--o, .55); }
+  100% { transform: translateX(130vw) rotate(var(--r, 18deg)); opacity: 0; }
+}
+.beam {
+  position: absolute; top: -30%; left: 0; height: 160%;
+  background: linear-gradient(180deg, transparent, rgba(125,211,252,.0) 10%, rgba(125,211,252,.35) 50%, rgba(125,211,252,0) 90%, transparent);
+  filter: blur(6px);
+  animation: beamSweep var(--d, 9s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+@keyframes beamPulse { 0%,100% { opacity: .35; } 50% { opacity: .8; } }
+
+/* Respect reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -37,12 +100,6 @@ html, body { @apply bg-slate-50 text-slate-800 antialiased; }
     scroll-behavior: auto !important;
   }
   [class*="active:scale"]:active { transform: none !important; }
-}
-
-/* Intro / gate backdrop */
-.tech-grid {
-  background-image:
-    linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
+  .card-hover:hover { transform: none; }
+  .beam { display: none; }
 }

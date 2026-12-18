@@ -35,18 +35,25 @@ function NavTabs({ layoutId }: { layoutId: string }) {
             key={t.href}
             href={t.href}
             className={cn(
-              "relative flex shrink-0 items-center gap-1.5 px-3 text-[13px] font-medium transition-colors active:scale-[0.98]",
-              active ? "text-brand-900" : "text-slate-500 hover:text-slate-800"
+              "relative flex shrink-0 items-center gap-1.5 px-3.5 text-[13px] font-semibold transition-colors duration-300 active:scale-[0.98]",
+              active ? "text-white" : "text-blue-100/70 hover:text-white"
             )}
           >
-            {t.label}
+            {active && (
+              <motion.span
+                layoutId={`${layoutId}-pill`}
+                className="absolute inset-x-0.5 inset-y-2 rounded-xl border border-white/25 bg-white/15 shadow-[0_8px_24px_-8px_rgba(125,180,255,.6)] backdrop-blur"
+                transition={{ type: "spring", stiffness: 420, damping: 32 }}
+              />
+            )}
+            <span className="relative">{t.label}</span>
             {t.href === "/request-quotation" && isAdmin && pendingRFQ > 0 && (
-              <span className="rounded-full bg-brand-800 px-1.5 text-[10px] font-semibold leading-4 text-white tabular-nums">{pendingRFQ}</span>
+              <span className="relative rounded-full bg-sky-300 px-1.5 text-[10px] font-bold leading-4 text-ink tabular-nums">{pendingRFQ}</span>
             )}
             {active && (
               <motion.span
                 layoutId={layoutId}
-                className="absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-brand-800"
+                className="absolute inset-x-5 bottom-[7px] h-[2px] rounded-full bg-sky-300"
                 transition={{ type: "spring", stiffness: 500, damping: 38 }}
               />
             )}
@@ -64,8 +71,8 @@ function ClientSwitcher() {
 
   if (!isAdmin) {
     return (
-      <span className="hidden max-w-[240px] items-center gap-1.5 truncate rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 sm:inline-flex">
-        <Building2 className="h-3.5 w-3.5 text-brand-700" />
+      <span className="hidden max-w-[240px] items-center gap-1.5 truncate rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white sm:inline-flex">
+        <Building2 className="h-3.5 w-3.5 text-sky-300" />
         <span className="truncate">{label}</span>
       </span>
     );
@@ -74,7 +81,7 @@ function ClientSwitcher() {
     <div className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex max-w-[240px] items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-medium text-brand-900 transition hover:bg-brand-100 active:scale-[0.97]"
+        className="inline-flex max-w-[240px] items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold text-white backdrop-blur transition hover:bg-white/20 active:scale-[0.97]"
       >
         {activeClientId === "all" ? <Layers className="h-3.5 w-3.5" /> : <Building2 className="h-3.5 w-3.5" />}
         <span className="truncate">{label}</span>
@@ -114,14 +121,14 @@ function NotificationBell() {
     <div className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="relative rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 active:scale-95"
+        className="group relative rounded-xl p-2 text-blue-100 transition hover:bg-white/10 hover:text-white active:scale-95"
         aria-label="Notifications"
       >
-        <Bell className="h-[18px] w-[18px]" />
+        <Bell className="h-[18px] w-[18px] origin-top transition-transform duration-500 group-hover:rotate-[16deg]" />
         {unread > 0 && (
           <span className="absolute right-1.5 top-1.5 flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-500 opacity-60" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-600" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-300 opacity-70" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-sky-300" />
           </span>
         )}
       </button>
@@ -167,13 +174,13 @@ export function TopNav() {
   const router = useRouter();
   const [confirmReset, setConfirmReset] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur">
+    <header className="sticky top-0 z-40 bg-gradient-to-r from-brand-950 via-brand-900 to-[#0c2670] text-white shadow-[0_10px_40px_-20px_rgba(10,31,92,.8)]">
       <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-3 px-4 sm:px-6">
         <Link href="/dashboard" className="flex shrink-0 items-center gap-2 transition active:scale-[0.97]">
-          <LogoMark className="h-7 lg:hidden" />
-          <Wordmark className="hidden h-6 lg:block" />
+          <LogoMark tone="white" className="h-7 lg:hidden" />
+          <Wordmark tone="white" className="hidden h-6 lg:block" />
         </Link>
-        <span className="hidden h-5 w-px bg-slate-200 sm:block" />
+        <span className="hidden h-5 w-px bg-white/15 sm:block" />
         <ClientSwitcher />
         <div className="hidden h-full flex-1 justify-center md:flex">
           <NavTabs layoutId="topnav-desktop" />
@@ -184,27 +191,27 @@ export function TopNav() {
             <>
               <button
                 onClick={() => setConfirmReset(true)}
-                className="hidden rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 active:scale-95 lg:block"
+                className="hidden rounded-xl p-2 text-blue-100/70 transition hover:bg-white/10 hover:text-white active:scale-95 lg:block"
                 title="Reset demo data"
               >
                 <RotateCcw className="h-4 w-4" />
               </button>
-              <span className="hidden rounded-full bg-brand-900 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white sm:inline">
+              <span className="hidden rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ink sm:inline">
                 Admin Mode
               </span>
             </>
           )}
           <NotificationBell />
           <div className="ml-1 hidden text-right leading-tight xl:block">
-            <div className="text-xs font-medium text-slate-700">{user?.name}</div>
-            <div className="text-[10px] text-slate-400">{isAdmin ? "Super Admin" : "Client"}</div>
+            <div className="text-xs font-semibold text-white">{user?.name}</div>
+            <div className="text-[10px] text-blue-100/60">{isAdmin ? "Super Admin" : "Client"}</div>
           </div>
           <button
             onClick={() => {
               logout();
               router.replace("/login");
             }}
-            className="btn btn-ghost btn-sm ml-1"
+            className="btn btn-sm ml-1 text-blue-100 hover:bg-white/10 hover:text-white"
             title="Logout"
           >
             <LogOut className="h-4 w-4" />
@@ -212,7 +219,7 @@ export function TopNav() {
           </button>
         </div>
       </div>
-      <div className="h-10 border-t border-slate-100 px-2 md:hidden">
+      <div className="h-11 border-t border-white/10 px-2 md:hidden">
         <NavTabs layoutId="topnav-mobile" />
       </div>
       <ConfirmDialog

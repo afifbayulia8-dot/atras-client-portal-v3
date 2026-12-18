@@ -1,10 +1,16 @@
-# PT Atras Client Portal (v5)
+# PT Atras Client Portal (V3 features + V2 design)
 
 Client portal for **PT. Atras Teknologi Inovatif** — project tracking, indent items, permits, photo documentation, documents, commercials, RFQs and a timestamped activity log (`DD MMM YYYY, HH:mm WIB`). Initial client: **PT. Believe Music Indonesia**; multi-client ready.
 
 Built with Next.js 15 (App Router) · TypeScript · Tailwind CSS · Framer Motion · lucide-react.
 
-## v5 — Phase 1 (this commit)
+## V2 × V3 merge — Phase 1
+
+- V2 visual language applied app-wide: `#f2f6ff` canvas with drifting blue glows + masked grid, `.glass` cards with cursor glow, ink `#0a1f5c`, gradient primary buttons with sheen, Inter, extrabold tight headings, glass pill tabs, rounded-3xl modals, hero banner with equalizer + progress ring, count-up KPIs.
+- Top navigation kept from V3 (no sidebar), restyled as V2 navy gradient bar with glass sliding pill.
+- Intro, entry gate and `/login` restyled in V2 dark blue / black / white with moving light beams (`components/Beams.tsx`).
+
+## v5 — Phase 1
 
 - **Brand**: transparent Atras logo assets in `public/brand/` (`logo-atras*.png`, `wordmark*.png`, `logo-mark*.png`) used via `components/Logo.tsx` across intro, gate, login and header. Palette tuned to the logo (navy `#1b3263`, accent `#3d98d6`).
 - **3-second intro** (`/`) with glass-bar sweep + Skip → **entry gate** with **"Track your project"** → `/login`.

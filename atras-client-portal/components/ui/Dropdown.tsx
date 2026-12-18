@@ -41,7 +41,7 @@ export function Dropdown({
           exit={{ opacity: 0, y: -4, scale: 0.98 }}
           transition={{ type: "spring", stiffness: 520, damping: 34 }}
           className={cn(
-            "absolute top-full z-50 mt-2 origin-top rounded-xl border border-slate-200 bg-white shadow-pop",
+            "absolute top-full z-50 mt-2 origin-top rounded-2xl border border-brand-100 bg-white/95 text-ink shadow-pop backdrop-blur-2xl",
             align === "right" ? "right-0" : "left-0",
             className
           )}

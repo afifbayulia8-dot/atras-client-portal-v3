@@ -38,7 +38,7 @@ export function Modal({ open, onClose, title, subtitle, children, footer, size =
       {open && (
         <div className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto p-4 sm:p-8">
           <motion.div
-            className="fixed inset-0 bg-slate-900/30 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-ink/40 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -52,25 +52,25 @@ export function Modal({ open, onClose, title, subtitle, children, footer, size =
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 380, damping: 30 }}
-            className={cn("relative z-10 my-auto w-full", SIZES[size], !bare && "rounded-2xl border border-slate-200 bg-white shadow-pop")}
+            className={cn("relative z-10 my-auto w-full", SIZES[size], !bare && "rounded-3xl border border-brand-100 bg-white/95 text-ink shadow-pop backdrop-blur-2xl")}
           >
             {bare ? (
               children
             ) : (
               <>
                 {(title || subtitle) && (
-                  <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-5 py-4">
+                  <div className="flex items-start justify-between gap-4 border-b border-brand-100 px-6 py-5">
                     <div className="min-w-0">
-                      <h3 className="truncate text-base font-semibold text-slate-900">{title}</h3>
+                      <h3 className="truncate text-lg font-bold tracking-tight text-ink">{title}</h3>
                       {subtitle && <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>}
                     </div>
-                    <button onClick={onClose} className="btn btn-ghost btn-sm -mr-2 -mt-1" aria-label="Close">
+                    <button onClick={onClose} className="btn btn-ghost btn-sm -mr-2 -mt-1 h-9 w-9 px-0 transition-transform hover:rotate-90" aria-label="Close">
                       <X className="h-4 w-4" />
                     </button>
                   </div>
                 )}
-                <div className="px-5 py-4">{children}</div>
-                {footer && <div className="flex items-center justify-end gap-2 border-t border-slate-100 bg-slate-50/60 px-5 py-3 rounded-b-2xl">{footer}</div>}
+                <div className="px-6 py-5">{children}</div>
+                {footer && <div className="flex items-center justify-end gap-2 rounded-b-3xl border-t border-brand-100 bg-brand-50/50 px-6 py-3.5">{footer}</div>}
               </>
             )}
           </motion.div>

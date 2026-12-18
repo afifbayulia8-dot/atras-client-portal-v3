@@ -5,6 +5,7 @@ import { ArrowLeft, Eye, EyeOff, Lock, Mail, PlayCircle } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Beams } from "@/components/Beams";
 import { BrandLogo } from "@/components/Logo";
 import { useToast } from "@/components/ui/Toast";
 import { useStore } from "@/lib/store";
@@ -45,44 +46,33 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen bg-white">
-      {/* Brand panel */}
-      <aside className="relative hidden w-[46%] max-w-[640px] flex-col justify-between overflow-hidden bg-brand-950 p-10 text-white lg:flex">
-        <div className="tech-grid absolute inset-0" />
-        <div className="pointer-events-none absolute -left-24 top-1/3 h-[460px] w-[460px] rounded-full bg-accent-500/20 blur-[110px]" />
-        {[0, 1, 2].map((i) => (
-          <motion.span
-            key={i}
-            aria-hidden
-            className="absolute top-[-10%] h-[120%] border-x border-white/10 bg-gradient-to-b from-white/[0.01] via-white/[0.07] to-white/[0.01] backdrop-blur-[4px]"
-            style={{ left: `${58 + i * 11}%`, width: `${5 + i * 2}%`, skewX: -14 }}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15 + i * 0.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          />
-        ))}
-        <BrandLogo tone="white" className="relative w-52" />
-        <div className="relative">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-accent-300">PT Atras Client Portal</p>
-          <h2 className="mt-3 max-w-sm text-3xl font-semibold leading-tight tracking-tight">Transparent delivery, from assessment to handover.</h2>
-          <p className="mt-3 max-w-sm text-sm text-white/60">Progress, permits, photos, documents and commercials for every ATI project.</p>
-        </div>
-        <p className="relative text-[11px] text-white/40">System Integrator since 2020 · Jakarta</p>
-      </aside>
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-night text-white">
+      <Beams />
 
-      {/* Form */}
-      <div className="relative flex flex-1 items-center justify-center bg-slate-50 px-4 py-10">
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="relative w-full max-w-sm"
-        >
-          <div className="mb-6 flex justify-center lg:hidden">
-            <BrandLogo className="w-44" />
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 px-6 py-10 lg:grid-cols-[1.1fr_420px]">
+        {/* Brand side */}
+        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="hidden lg:block">
+          <BrandLogo tone="white" className="w-56" />
+          <p className="mt-10 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-300" /> PT Atras Client Portal
+          </p>
+          <h1 className="mt-4 max-w-lg text-[clamp(2rem,3.6vw,3rem)] font-extrabold leading-[1.06] tracking-[-.04em]">
+            Transparent delivery, <span className="bg-gradient-to-r from-sky-300 to-white bg-clip-text text-transparent">from assessment to handover.</span>
+          </h1>
+          <p className="mt-4 max-w-md text-[15px] text-blue-100/75">Progress, permits, site photos, documents and commercials for every project with PT. Atras Teknologi Inovatif.</p>
+        </motion.div>
+
+        {/* Form side */}
+        <motion.div initial={{ opacity: 0, y: 18, scale: 0.985 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }} className="mx-auto w-full max-w-sm lg:max-w-none">
+          <div className="mb-7 flex justify-center lg:hidden">
+            <BrandLogo tone="white" className="w-48" />
           </div>
-          <div key={shakeKey} className={cn("card overflow-hidden", shakeKey > 0 && "animate-shake")}>
-            <div className="h-1 bg-gradient-to-r from-brand-900 via-brand-700 to-accent-500" />
+          <div
+            key={shakeKey}
+            style={{ background: "linear-gradient(145deg, rgba(255,255,255,.97), rgba(255,255,255,.9))" }}
+            className={cn("glass overflow-hidden rounded-3xl text-ink shadow-[0_30px_90px_-20px_rgba(0,0,0,.6)]", shakeKey > 0 && "animate-shake")}
+          >
+            <div className="h-1 bg-gradient-to-r from-brand-900 via-brand-700 to-sky-300" />
             <div className="px-7 pb-7 pt-6">
             <AnimatePresence mode="wait" initial={false}>
               {mode === "login" ? (
@@ -96,7 +86,8 @@ export default function LoginPage() {
                   className="space-y-4"
                 >
                   <div>
-                    <h1 className="text-lg font-semibold text-slate-900">Sign in</h1>
+                    <p className="text-[11px] font-semibold uppercase tracking-[.18em] text-brand-700">PT Atras Teknologi Inovatif</p>
+                    <h2 className="mt-1 text-2xl font-extrabold tracking-[-.03em] text-ink">Sign in</h2>
                     <p className="text-xs text-slate-500">Track your projects with PT. Atras Teknologi Inovatif.</p>
                   </div>
                   <label className="block">
@@ -149,7 +140,7 @@ export default function LoginPage() {
                       </motion.p>
                     )}
                   </AnimatePresence>
-                  <button type="submit" disabled={loading} className="btn btn-primary h-10 w-full">
+                  <button type="submit" disabled={loading} className="btn btn-primary h-11 w-full">
                     {loading ? (
                       <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
                     ) : (
@@ -182,14 +173,14 @@ export default function LoginPage() {
                   className="space-y-4"
                 >
                   <div>
-                    <h1 className="text-lg font-semibold text-slate-900">Reset password</h1>
+                    <h2 className="text-2xl font-extrabold tracking-[-.03em] text-ink">Reset password</h2>
                     <p className="text-xs text-slate-500">Enter your email and we&apos;ll send a reset link.</p>
                   </div>
                   <label className="block">
                     <span className="label">Email</span>
                     <input type="email" required value={resetEmail} onChange={(e) => setResetEmail(e.target.value)} className="input" placeholder="name@company.com" />
                   </label>
-                  <button type="submit" className="btn btn-primary h-10 w-full">Send reset link</button>
+                  <button type="submit" className="btn btn-primary h-11 w-full">Send reset link</button>
                   <button type="button" onClick={() => setMode("login")} className="btn btn-ghost w-full">
                     <ArrowLeft className="h-4 w-4" /> Back to sign in
                   </button>
@@ -198,9 +189,9 @@ export default function LoginPage() {
             </AnimatePresence>
           </div>
         </div>
-          <div className="mt-5 flex items-center justify-between text-[11px] text-slate-400">
+          <div className="mt-5 flex items-center justify-between text-[11px] text-white/45">
             <span>© {new Date().getFullYear()} PT. Atras Teknologi Inovatif</span>
-            <Link href="/?intro=1" className="inline-flex items-center gap-1 font-medium text-slate-500 transition hover:text-brand-800 active:scale-[0.98]">
+            <Link href="/?intro=1" className="inline-flex items-center gap-1 font-medium text-white/70 transition hover:text-white active:scale-[0.98]">
               <PlayCircle className="h-3.5 w-3.5" /> Replay Intro
             </Link>
           </div>

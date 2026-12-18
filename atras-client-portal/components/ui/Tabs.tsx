@@ -24,31 +24,34 @@ export function UnderlineTabs<T extends string>({
   className?: string;
 }) {
   return (
-    <div className={cn("scrollbar-thin flex gap-1 overflow-x-auto border-b border-slate-200", className)}>
+    <div role="tablist" className={cn("glass noscroll flex gap-1 overflow-x-auto rounded-2xl p-1.5", className)}>
       {tabs.map((t) => {
         const active = t.id === value;
         return (
           <button
             key={t.id}
+            role="tab"
+            aria-selected={active}
             onClick={() => onChange(t.id)}
             className={cn(
-              "relative flex shrink-0 items-center gap-1.5 px-3 pb-2.5 pt-2 text-sm font-medium transition-colors active:scale-[0.98]",
-              active ? "text-brand-800" : "text-slate-500 hover:text-slate-800"
+              "relative flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl px-3.5 text-sm font-semibold whitespace-nowrap transition-colors duration-300 active:scale-[0.98]",
+              active ? "text-white" : "text-slate-600 hover:text-ink"
             )}
           >
-            {t.label}
-            {typeof t.count === "number" && (
-              <span className={cn("rounded-full px-1.5 text-[10px] font-semibold tabular-nums", active ? "bg-brand-100 text-brand-800" : "bg-slate-100 text-slate-500")}>
-                {t.count}
-              </span>
-            )}
             {active && (
               <motion.span
                 layoutId={layoutId}
-                className="absolute inset-x-1 -bottom-px h-0.5 rounded-full bg-brand-800"
-                transition={{ type: "spring", stiffness: 500, damping: 38 }}
+                className="absolute inset-0 rounded-xl bg-gradient-to-r from-brand-900 to-brand-700 shadow-[0_8px_20px_-8px_rgba(10,31,92,.8)]"
+                transition={{ type: "spring", stiffness: 420, damping: 30 }}
               />
             )}
+            <span className="relative flex items-center gap-1.5">{t.label}
+            {typeof t.count === "number" && (
+              <span className={cn("relative rounded-full px-1.5 text-[10px] font-bold tabular-nums", active ? "bg-white/20 text-white" : "bg-brand-50 text-brand-700")}>
+                {t.count}
+              </span>
+            )}
+            </span>
           </button>
         );
       })}
@@ -80,19 +83,19 @@ export function ChipTabs<T extends string>({
             onClick={() => onChange(t.id)}
             className={cn(
               "relative rounded-full px-3 py-1 text-xs font-medium transition-colors active:scale-[0.96]",
-              active ? "text-white" : "text-slate-600 hover:bg-slate-100"
+              active ? "text-white" : "text-slate-600 hover:bg-brand-50 hover:text-ink"
             )}
           >
             {active && (
               <motion.span
                 layoutId={layoutId}
-                className="absolute inset-0 rounded-full bg-brand-800"
+                className="absolute inset-0 rounded-full bg-gradient-to-r from-brand-900 to-brand-700 shadow-[0_6px_16px_-6px_rgba(10,31,92,.7)]"
                 transition={{ type: "spring", stiffness: 500, damping: 36 }}
               />
             )}
             <span className="relative flex items-center gap-1">
               {t.label}
-              {typeof t.count === "number" && <span className={cn("tabular-nums", active ? "text-brand-100" : "text-slate-400")}>{t.count}</span>}
+              {typeof t.count === "number" && <span className={cn("tabular-nums", active ? "text-blue-100" : "text-slate-400")}>{t.count}</span>}
             </span>
           </button>
         );
