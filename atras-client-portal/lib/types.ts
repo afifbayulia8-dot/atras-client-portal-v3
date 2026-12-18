@@ -139,7 +139,7 @@ export interface DocumentItem {
 
 export type CommercialKind = "quotation" | "po" | "invoice";
 export type PaymentTerm = "100% Paid" | "50% DP Paid" | "Unpaid" | "Overdue" | "N/A";
-export type Validity = "Active" | "7-day lock" | "Expired" | "Closed";
+export type Validity = "Active" | "7-day lock" | "Approved" | "Expired" | "Closed";
 
 export interface Commercial {
   id: string;
@@ -152,6 +152,8 @@ export interface Commercial {
   paymentTerm: PaymentTerm;
   amount: number;
   file?: FileRef;
+  /** For a PO created from an approved quotation: that quotation's id. */
+  sourceQuoteId?: string;
   updatedAt: string;
 }
 
@@ -179,6 +181,8 @@ export interface RFQ {
   notes: string;
   status: RFQStatus;
   quoteFile?: FileRef;
+  /** Quotation (Commercials) created from this RFQ. */
+  quotationId?: string;
   adminNote: string;
   createdBy: string;
   createdAt: string;

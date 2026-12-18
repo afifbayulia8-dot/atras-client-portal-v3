@@ -15,6 +15,7 @@ import { Field, Select } from "@/components/ui/Field";
 import { Modal } from "@/components/ui/Modal";
 import { ChipTabs, UnderlineTabs } from "@/components/ui/Tabs";
 import { useToast } from "@/components/ui/Toast";
+import { useApproveQuotation } from "@/lib/quotation";
 import { useStore } from "@/lib/store";
 import type { Commercial, FileRef, Project, RFQ, RFQItem, RFQStatus } from "@/lib/types";
 import { cn, downloadFile, fmtBytes, fmtDate, fmtWIB, nowISO, todayISODate, toFileRef, uid } from "@/lib/utils";
@@ -197,6 +198,7 @@ function RequestForm() {
 function RFQDetail({ rfq, onClose }: { rfq: RFQ | null; onClose: () => void }) {
   const { db, isAdmin, update, create, clientName, getProject } = useStore();
   const toast = useToast();
+  const approve = useApproveQuotation();
   const router = useRouter();
   const cur = rfq ? db.rfqs.find((r) => r.id === rfq.id) ?? rfq : null;
   const [note, setNote] = useState("");
@@ -217,6 +219,23 @@ function RFQDetail({ rfq, onClose }: { rfq: RFQ | null; onClose: () => void }) {
 
   const setStatus = (status: RFQStatus) => {
     if (status === cur.status) return;
+    if (status === "Approved") {
+      const quote =
+        db.commercials.find((c) => c.id === cur.quotationId) ??
+        db.commercials.find((c) => c.kind === "quotation" && c.projectId === cur.projectId && c.scope === cur.title);
+      if (!quote) {
+        toast(`Convert ${cur.number} to a quotation (and set its amount) before approving.`, "error");
+        return;
+      }
+      const r = approve(quote);
+      if (!r.ok) {
+        toast(r.message, "error");
+        return;
+      }
+      update("rfqs", cur.id, { status, quotationId: quote.id, updatedAt: nowISO() }, log("RFQ approved", `${cur.number} approved — ${quote.number}`));
+      toast(r.message);
+      return;
+    }
     update("rfqs", cur.id, { status, updatedAt: nowISO() }, log(`RFQ ${status.toLowerCase()}`, `${cur.number} "${cur.title}" moved to ${status}`));
     toast(`${cur.number} → ${status}`);
   };
@@ -257,7 +276,7 @@ function RFQDetail({ rfq, onClose }: { rfq: RFQ | null; onClose: () => void }) {
       updatedAt: nowISO(),
     };
     create("commercials", c, { category: "Commercials", entityType: "commercial", entityId: c.id, projectId: p.id, clientId: cur.clientId, actionLabel: "Quotation drafted", description: `${c.number} drafted from ${cur.number}`, targetUrl: `/projects/${p.id}?tab=commercials&highlight=${c.id}` });
-    update("rfqs", cur.id, { status: "Quoted", projectId: p.id, updatedAt: nowISO() }, log("RFQ quoted", `${cur.number} converted to quotation ${c.number}`, p.id));
+    update("rfqs", cur.id, { status: "Quoted", projectId: p.id, quotationId: c.id, updatedAt: nowISO() }, log("RFQ quoted", `${cur.number} converted to quotation ${c.number}`, p.id));
     toast(`Quotation ${c.number} created — set the amount in Commercials.`);
     onClose();
     router.push(`/projects/${p.id}?tab=commercials&highlight=${c.id}`);

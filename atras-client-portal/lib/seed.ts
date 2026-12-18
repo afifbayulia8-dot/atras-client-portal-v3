@@ -1,6 +1,6 @@
 import type { DB, FileRef } from "./types";
 
-export const DB_VERSION = 4;
+export const DB_VERSION = 5;
 
 const pdf = (name: string, size = 4_300): FileRef => ({
   name,
@@ -161,6 +161,7 @@ export const seedDB = (): DB => ({
       notes: "Based on findings from the electrical survey.",
       status: "Quoted",
       quoteFile: pdf("Q-0152.pdf"),
+      quotationId: "cm_7",
       adminNote: "Quoted as Q-0152, valid 7 days.",
       createdBy: "Believe IT Team",
       createdAt: "2026-12-08T03:30:00.000Z",

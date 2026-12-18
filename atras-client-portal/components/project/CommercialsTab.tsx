@@ -12,6 +12,7 @@ import { Field, Select } from "@/components/ui/Field";
 import { ConfirmDialog, Modal } from "@/components/ui/Modal";
 import { UnderlineTabs } from "@/components/ui/Tabs";
 import { useToast } from "@/components/ui/Toast";
+import { useApproveQuotation } from "@/lib/quotation";
 import { useStore } from "@/lib/store";
 import type { Commercial, CommercialKind, FileRef, PaymentTerm, Validity } from "@/lib/types";
 import { cn, fmtBytes, fmtDate, idr, nowISO, todayISODate, toFileRef, uid } from "@/lib/utils";
@@ -22,7 +23,8 @@ const KINDS: { id: CommercialKind; label: string; short: string }[] = [
   { id: "po", label: "Purchase Orders (PO)", short: "PO" },
   { id: "invoice", label: "Invoices & Payments", short: "Invoice" },
 ];
-const VALIDITY: Validity[] = ["Active", "7-day lock", "Expired", "Closed"];
+const VALIDITY: Validity[] = ["Active", "7-day lock", "Approved", "Expired", "Closed"];
+const validityFor = (k: CommercialKind) => (k === "quotation" ? VALIDITY : VALIDITY.filter((v) => v !== "Approved"));
 const TERMS: PaymentTerm[] = ["100% Paid", "50% DP Paid", "Unpaid", "Overdue", "N/A"];
 
 type Draft = Omit<Commercial, "id" | "projectId" | "updatedAt">;
@@ -64,7 +66,7 @@ function CommercialForm({ open, onClose, item, kind, onSave }: { open: boolean; 
         <Field label="Amount (IDR)" hint={idr(d.amount)}>
           <input type="number" min={0} className="input tabular-nums" value={d.amount} onChange={(e) => set("amount", Math.max(0, Number(e.target.value)))} />
         </Field>
-        <Field label="Validity"><Select value={d.validity} onChange={(v) => set("validity", v)} options={VALIDITY} /></Field>
+        <Field label="Validity"><Select value={d.validity} onChange={(v) => set("validity", v)} options={validityFor(d.kind)} /></Field>
         <Field label="Payment term"><Select value={d.paymentTerm} onChange={(v) => set("paymentTerm", v)} options={TERMS} /></Field>
         <div className="sm:col-span-2">
           <span className="label">PDF</span>
@@ -88,6 +90,12 @@ function CommercialForm({ open, onClose, item, kind, onSave }: { open: boolean; 
 export function CommercialsTab({ project, highlight }: TabProps) {
   const { db, isAdmin, create, update, remove } = useStore();
   const toast = useToast();
+  const approve = useApproveQuotation();
+  const runApprove = (q: Commercial, amount?: number) => {
+    const r = approve(q, amount);
+    toast(r.message, r.ok ? "success" : "error");
+    return r.ok;
+  };
   const all = useMemo(() => db.commercials.filter((c) => c.projectId === project.id).sort((a, b) => b.issueDate.localeCompare(a.issueDate)), [db.commercials, project.id]);
   const hlKind = all.find((c) => c.id === highlight)?.kind;
   const [kind, setKind] = useState<CommercialKind>(hlKind ?? "quotation");
@@ -103,6 +111,14 @@ export function CommercialsTab({ project, highlight }: TabProps) {
   const label = (c: { kind: CommercialKind }) => KINDS.find((k) => k.id === c.kind)?.short ?? "";
 
   const save = (d: Draft, existing?: Commercial) => {
+    // Approving a quotation (or editing an approved one) creates / syncs its PO.
+    if (existing && existing.kind === "quotation" && d.kind === "quotation" && d.validity === "Approved") {
+      const { validity: _v, amount, ...rest } = d;
+      void _v;
+      update("commercials", existing.id, { ...rest, updatedAt: nowISO() });
+      runApprove({ ...existing, ...rest }, amount);
+      return;
+    }
     if (existing) {
       const ch: string[] = [];
       if (existing.amount !== d.amount) ch.push(`amount ${idr(d.amount)}`);
@@ -127,7 +143,8 @@ export function CommercialsTab({ project, highlight }: TabProps) {
         description: `${c.number} — ${idr(c.amount)}${c.kind === "quotation" ? ` (${c.validity})` : ` · ${c.paymentTerm}`}`,
       }));
       setKind(c.kind);
-      toast("Added.");
+      if (c.kind === "quotation" && c.validity === "Approved") runApprove(c);
+      else toast("Added.");
     }
   };
 
@@ -197,8 +214,12 @@ export function CommercialsTab({ project, highlight }: TabProps) {
                     <td className="td whitespace-nowrap text-xs">{fmtDate(c.issueDate)}</td>
                     <td className="td">
                       {isAdmin ? (
-                        <select value={c.validity} onChange={(e) => quick(c, { validity: e.target.value as Validity }, `validity ${e.target.value}`)} className="input h-8 w-[112px] text-xs">
-                          {VALIDITY.map((v) => <option key={v}>{v}</option>)}
+                        <select value={c.validity} onChange={(e) =>
+                            c.kind === "quotation" && e.target.value === "Approved"
+                              ? runApprove(c)
+                              : quick(c, { validity: e.target.value as Validity }, `validity ${e.target.value}`)
+                          } className="input h-8 w-[112px] text-xs">
+                          {validityFor(c.kind).map((v) => <option key={v}>{v}</option>)}
                         </select>
                       ) : (
                         <StatusPill status={c.validity} />
