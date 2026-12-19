@@ -50,7 +50,7 @@ export default function LoginPage() {
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 px-6 py-10 lg:grid-cols-[1.1fr_420px]">
         {/* Brand side */}
-        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="hidden lg:block">
+        <div className="fx-fade-up hidden lg:block">
           <BrandLogo tone="white" className="w-56" />
           <p className="mt-10 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-300" />
@@ -59,10 +59,10 @@ export default function LoginPage() {
           <h1 className="mt-4 max-w-lg text-[clamp(2rem,3.6vw,3rem)] font-extrabold leading-[1.06] tracking-[-.04em]">
             Transparent delivery, <span className="bg-gradient-to-r from-sky-300 to-white bg-clip-text text-transparent">from assessment to handover.</span>
           </h1>
-        </motion.div>
+        </div>
 
         {/* Form side */}
-        <motion.div initial={{ opacity: 0, y: 18, scale: 0.985 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }} className="mx-auto w-full max-w-sm lg:max-w-none">
+        <div className="fx-fade-up mx-auto w-full max-w-sm [--d:.05s] lg:max-w-none">
           <div className="mb-7 flex justify-center lg:hidden">
             <BrandLogo tone="white" className="w-48" />
           </div>
@@ -190,7 +190,7 @@ export default function LoginPage() {
           <div className="mt-5 flex items-center text-[11px] text-white/45">
             <span>© {new Date().getFullYear()} PT. Atras Teknologi Inovatif</span>
           </div>
-        </motion.div>
+        </div>
       </div>
     </div>
   );

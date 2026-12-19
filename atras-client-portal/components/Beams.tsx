@@ -14,14 +14,15 @@ const BEAMS = [
 export function Beams({ className = "" }: { className?: string }) {
   return (
     <div aria-hidden className={`pointer-events-none absolute inset-0 overflow-hidden bg-gradient-to-br from-night via-[#071544] to-[#0a1f5c] ${className}`}>
-      <div className="absolute -left-40 -top-40 h-[560px] w-[560px] animate-drift rounded-full bg-brand-600/30 blur-[120px]" />
-      <div className="absolute -right-32 top-1/3 h-[480px] w-[480px] animate-drift rounded-full bg-accent-400/15 blur-[120px] [animation-delay:-6s] [animation-duration:22s]" />
-      <div className="absolute -bottom-48 left-1/3 h-[520px] w-[520px] animate-drift rounded-full bg-black/60 blur-[120px] [animation-delay:-12s] [animation-duration:26s]" />
+      {/* Glows are radial gradients (not filter: blur) — far cheaper for iPhone GPUs */}
+      <div className="absolute -left-56 -top-56 h-[760px] w-[760px] animate-drift rounded-full bg-[radial-gradient(circle,rgba(37,99,235,.32)_0%,transparent_62%)]" />
+      <div className="absolute -right-48 top-1/4 h-[680px] w-[680px] animate-drift rounded-full bg-[radial-gradient(circle,rgba(56,189,248,.16)_0%,transparent_62%)] [animation-delay:-6s] [animation-duration:22s]" />
+      <div className="absolute -bottom-64 left-1/4 h-[720px] w-[720px] animate-drift rounded-full bg-[radial-gradient(circle,rgba(0,0,0,.6)_0%,transparent_62%)] [animation-delay:-12s] [animation-duration:26s]" />
       <div className="tech-grid absolute inset-0" />
       {BEAMS.map((b, i) => (
         <span
           key={i}
-          className="beam"
+          className={`beam ${i >= 3 ? "max-sm:hidden" : ""}`}
           style={{ width: b.w, ["--r" as string]: `${b.r}deg`, ["--d" as string]: `${b.d}s`, ["--delay" as string]: `${b.delay}s`, ["--o" as string]: b.o }}
         />
       ))}
@@ -34,9 +35,9 @@ export function Beams({ className = "" }: { className?: string }) {
 export function AppBackdrop() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-gradient-to-b from-white via-[#f2f6ff] to-[#e7efff]">
-      <div className="absolute -left-32 -top-32 h-[520px] w-[520px] animate-drift rounded-full bg-sky-300/40 blur-[110px]" />
-      <div className="absolute -right-24 top-1/4 h-[460px] w-[460px] animate-drift rounded-full bg-blue-400/25 blur-[110px] [animation-delay:-6s] [animation-duration:22s]" />
-      <div className="absolute -bottom-40 left-1/3 h-[500px] w-[500px] animate-drift rounded-full bg-indigo-300/30 blur-[120px] [animation-delay:-12s] [animation-duration:26s]" />
+      <div className="absolute -left-48 -top-48 h-[720px] w-[720px] animate-drift rounded-full bg-[radial-gradient(circle,rgba(125,211,252,.42)_0%,transparent_62%)]" />
+      <div className="absolute -right-40 top-1/4 h-[640px] w-[640px] animate-drift rounded-full bg-[radial-gradient(circle,rgba(96,165,250,.26)_0%,transparent_62%)] [animation-delay:-6s] [animation-duration:22s]" />
+      <div className="absolute -bottom-56 left-1/4 h-[700px] w-[700px] animate-drift rounded-full bg-[radial-gradient(circle,rgba(165,180,252,.32)_0%,transparent_62%)] [animation-delay:-12s] [animation-duration:26s]" />
       <div
         className="absolute inset-0 opacity-60"
         style={{
