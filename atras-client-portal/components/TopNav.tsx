@@ -87,7 +87,7 @@ function ClientSwitcher() {
         <span className="truncate">{label}</span>
         <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", open && "rotate-180")} />
       </button>
-      <Dropdown open={open} onClose={() => setOpen(false)} className="w-72 p-1.5">
+      <Dropdown open={open} onClose={() => setOpen(false)} className="max-h-[calc(100svh-6rem)] w-72 overflow-y-auto overscroll-contain p-1.5">
         <p className="px-2.5 pb-1 pt-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Switch client</p>
         {[{ id: "all", name: "All Clients" }, ...clients].map((c) => (
           <button
@@ -141,7 +141,7 @@ function NotificationBell() {
             </button>
           )}
         </div>
-        <div className="max-h-96 overflow-y-auto">
+        <div className="max-h-96 overflow-y-auto overscroll-contain short:max-h-[calc(100svh-8.5rem)]">
           {items.length === 0 && <p className="px-4 py-8 text-center text-xs text-slate-400">No notifications yet.</p>}
           {items.map((a) => (
             <button
@@ -175,17 +175,17 @@ export function TopNav() {
   const [confirmReset, setConfirmReset] = useState(false);
   return (
     <header className="sticky top-0 z-40 bg-gradient-to-r from-brand-950 via-brand-900 to-[#0c2670] text-white shadow-[0_10px_40px_-20px_rgba(10,31,92,.8)]">
-      <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-3 px-4 sm:px-6 short:h-12">
         <Link href="/dashboard" aria-label="Dashboard" className="-m-2 flex shrink-0 items-center gap-2 p-2 transition active:scale-[0.97]">
           <LogoMark tone="white" className="h-7 lg:hidden" />
           <Wordmark tone="white" className="hidden h-6 lg:block" />
         </Link>
         <span className="hidden h-5 w-px bg-white/15 sm:block" />
         <ClientSwitcher />
-        <div className="hidden h-full flex-1 justify-center md:flex">
+        <div className="hidden h-full min-w-0 flex-1 justify-center lg:flex">
           <NavTabs layoutId="topnav-desktop" />
         </div>
-        <div className="flex-1 md:hidden" />
+        <div className="flex-1 lg:hidden" />
         <div className="flex shrink-0 items-center gap-1">
           {isAdmin && (
             <>
@@ -219,7 +219,7 @@ export function TopNav() {
           </button>
         </div>
       </div>
-      <div className="h-11 border-t border-white/10 px-2 md:hidden">
+      <div className="h-11 border-t border-white/10 px-2 lg:hidden short:h-10">
         <NavTabs layoutId="topnav-mobile" />
       </div>
       <ConfirmDialog

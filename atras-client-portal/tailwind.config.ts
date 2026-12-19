@@ -7,6 +7,8 @@ const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
   theme: {
     extend: {
+      // Phones held sideways: wide-ish but very short viewports
+      screens: { short: { raw: "(orientation: landscape) and (max-height: 500px)" } },
       fontFamily: {
         sans: ["\"Inter Variable\"", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],

@@ -27,16 +27,16 @@ function Gate() {
     <div className="relative flex min-h-[100svh] flex-col overflow-hidden bg-night text-white">
       <Beams />
 
-      <header className="relative z-10 mx-auto flex h-28 w-full max-w-6xl items-center px-6">
-        <Wordmark tone="white" className="!h-16" />
+      <header className="relative z-10 mx-auto flex h-28 w-full max-w-6xl items-center px-6 short:h-16">
+        <Wordmark tone="white" className="!h-16 short:!h-10" />
       </header>
 
-      <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-12">
+      <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-12 short:py-4">
         <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-sky-300">Client Portal</p>
-        <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.06] tracking-[-.04em] sm:text-6xl">
+        <h1 className="max-w-3xl text-4xl short:text-3xl font-extrabold leading-[1.06] tracking-[-.04em] sm:text-6xl">
           Every phase of your project, <span className="bg-gradient-to-r from-sky-300 to-white bg-clip-text text-transparent">in one place.</span>
         </h1>
-        <div className="mt-9">
+        <div className="mt-9 short:mt-5">
           <Link
             href="/login"
             prefetch
@@ -47,7 +47,7 @@ function Gate() {
           </Link>
         </div>
 
-        <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 short:mt-8">
           {FEATURES.map((f) => (
             <div
               key={f.title}

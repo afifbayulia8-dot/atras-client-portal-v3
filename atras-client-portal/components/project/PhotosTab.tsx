@@ -289,8 +289,16 @@ export function PhotosTab({ project, highlight }: TabProps) {
 
       <Modal open={!!current} onClose={() => setLightboxId(null)} size="full" bare>
         {current && (
-          <div className="grid overflow-hidden rounded-2xl bg-white shadow-pop lg:grid-cols-[1fr_380px]">
-            <div className="relative flex min-h-[320px] items-center justify-center bg-slate-950">
+          <div className="grid overflow-hidden rounded-2xl bg-white shadow-pop lg:grid-cols-[1fr_380px] short:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+            <div className="relative flex min-h-[320px] items-center justify-center bg-slate-950 short:min-h-0">
+              {/* Always-reachable close button on phones/tablets (details panel may be below the fold) */}
+              <button
+                onClick={() => setLightboxId(null)}
+                className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-slate-700 shadow transition active:scale-90 lg:hidden short:hidden"
+                aria-label="Close photo"
+              >
+                <X className="h-5 w-5" />
+              </button>
               <AnimatePresence mode="wait">
                 <motion.img
                   key={current.id}
@@ -300,7 +308,7 @@ export function PhotosTab({ project, highlight }: TabProps) {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="max-h-[80vh] w-full object-contain"
+                  className="max-h-[80vh] w-full object-contain short:max-h-[calc(100svh-2rem)]"
                 />
               </AnimatePresence>
               {list.length > 1 && (
@@ -315,7 +323,7 @@ export function PhotosTab({ project, highlight }: TabProps) {
                 </>
               )}
             </div>
-            <div className="flex max-h-[80vh] flex-col overflow-y-auto">
+            <div className="flex max-h-[80vh] flex-col overflow-y-auto overscroll-contain short:max-h-[calc(100svh-2rem)]">
               <div className="flex items-start justify-between gap-2 border-b border-slate-100 p-4">
                 <div className="min-w-0">
                   <Badge tone={CAT_TONE[current.category]}>{current.category}</Badge>

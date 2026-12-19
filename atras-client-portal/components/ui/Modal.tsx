@@ -36,7 +36,7 @@ export function Modal({ open, onClose, title, subtitle, children, footer, size =
   return createPortal(
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto p-4 sm:p-8">
+        <div className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto overscroll-contain p-4 sm:p-8 short:p-3">
           <motion.div
             role="presentation"
             className="fixed inset-0 cursor-pointer bg-ink/45 desk-blur-sm"

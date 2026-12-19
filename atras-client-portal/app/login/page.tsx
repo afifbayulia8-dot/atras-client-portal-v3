@@ -52,7 +52,7 @@ export default function LoginPage() {
     <div className="relative flex min-h-screen flex-col overflow-hidden bg-night text-white">
       <Beams />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 px-6 py-10 lg:grid-cols-[1.1fr_420px]">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 px-6 py-10 lg:grid-cols-[1.1fr_420px] short:py-5">
         {/* Brand side */}
         <div className="fx-fade-up hidden lg:block">
           <BrandLogo tone="white" className="w-56" />
@@ -67,8 +67,8 @@ export default function LoginPage() {
 
         {/* Form side */}
         <div className="fx-fade-up mx-auto w-full max-w-sm [--d:.05s] lg:max-w-none">
-          <div className="mb-7 flex justify-center lg:hidden">
-            <BrandLogo tone="white" className="w-48" />
+          <div className="mb-7 flex justify-center lg:hidden short:mb-4">
+            <BrandLogo tone="white" className="w-48 short:w-36" />
           </div>
           <div
             key={shakeKey}
