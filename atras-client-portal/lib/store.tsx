@@ -41,6 +41,7 @@ interface StoreCtx {
   getProject: (id: string) => Project | undefined;
   canAccessProject: (p?: Project) => boolean;
   clientName: (id: string) => string;
+  clientShort: (id: string) => string;
   projectProgress: (projectId: string) => number;
   create: <K extends CollKey>(key: K, item: Item<K>, log?: LogInput) => boolean;
   update: <K extends CollKey>(key: K, id: string, patch: Partial<Item<K>>, log?: LogInput) => boolean;
@@ -155,6 +156,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const getProject = useCallback((id: string) => db.projects.find((p) => p.id === id), [db.projects]);
   const clientName = useCallback((id: string) => db.clients.find((c) => c.id === id)?.name ?? "—", [db.clients]);
+  const clientShort = useCallback(
+    (id: string) => {
+      const c = db.clients.find((x) => x.id === id);
+      if (!c) return "—";
+      return c.shortName || /\(([^)]+)\)/.exec(c.name)?.[1] || c.name.replace(/^PT\.?\s*/i, "").split(" ").slice(0, 2).join(" ");
+    },
+    [db.clients]
+  );
 
   const projectProgress = useCallback(
     (projectId: string) => {
@@ -319,6 +328,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     getProject,
     canAccessProject,
     clientName,
+    clientShort,
     projectProgress,
     create,
     update,

@@ -1,6 +1,7 @@
+import { brinSeed } from "./seedBrin";
 import type { DB, FileRef } from "./types";
 
-export const DB_VERSION = 5;
+export const DB_VERSION = 6;
 
 const pdf = (name: string, size = 4_300): FileRef => ({
   name,
@@ -13,7 +14,7 @@ const C = "cl_believe";
 const P1 = "prj_bmi_network";
 const P2 = "prj_bmi_power";
 
-export const seedDB = (): DB => ({
+const seedBelieve = (): DB => ({
   version: DB_VERSION,
   users: [
     {
@@ -38,6 +39,7 @@ export const seedDB = (): DB => ({
     {
       id: C,
       name: "PT. Believe Music Indonesia",
+      shortName: "Believe",
       industry: "Digital Music Distribution",
       address: "Pacific Century Place Lantai 25, SCBD, South Jakarta",
       website: "believe.com",
@@ -210,3 +212,24 @@ export const seedDB = (): DB => ({
     { id: "ac_12", clientId: C, projectId: P1, entityType: "permit", entityId: "pm_1", category: "Permits", actorName: "Admin ATI", actorRole: "super_admin", actionLabel: "Permit approved", description: "Building Work Permit — Lantai 25 approved (PCP/WP/2026/1184)", timestamp: "2026-12-01T05:00:00.000Z", targetUrl: `/projects/${P1}?tab=permits&highlight=pm_1` },
   ],
 });
+
+/** All demo clients: PT. Believe Music Indonesia + Badan Riset Inovatif Nasional (BRIN). */
+export const seedDB = (): DB => {
+  const a = seedBelieve();
+  const b = brinSeed();
+  return {
+    version: DB_VERSION,
+    users: [...a.users, ...b.users],
+    clients: [...a.clients, ...b.clients],
+    projects: [...a.projects, ...b.projects],
+    phases: [...a.phases, ...b.phases],
+    indentItems: [...a.indentItems, ...b.indentItems],
+    permits: [...a.permits, ...b.permits],
+    photos: [...a.photos, ...b.photos],
+    documents: [...a.documents, ...b.documents],
+    commercials: [...a.commercials, ...b.commercials],
+    rfqs: [...a.rfqs, ...b.rfqs],
+    comments: [...a.comments, ...b.comments],
+    activity: [...a.activity, ...b.activity],
+  };
+};

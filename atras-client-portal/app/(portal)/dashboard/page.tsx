@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { ActivityFeed } from "@/components/ActivityFeed";
+import { ClientTag } from "@/components/ClientTag";
 import { PageHeader } from "@/components/PageHeader";
 import { CountUp, ProgressRing } from "@/components/ProgressRing";
 import { ProjectFormModal } from "@/components/ProjectFormModal";
@@ -202,8 +203,9 @@ export default function DashboardPage() {
                       <span className="flex items-center justify-between gap-3">
                         <span className="min-w-0">
                           <strong className="block text-ink">{p.name}</strong>
-                          <span className="text-slate-500">
-                            {[p.poRefs.join(", "), activeClientId === "all" ? clientName(p.clientId) : p.location].filter(Boolean).join(" · ")}
+                          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-slate-500">
+                            {activeClientId === "all" && <ClientTag clientId={p.clientId} />}
+                            <span>{[p.poRefs.join(", "), activeClientId === "all" ? "" : p.location].filter(Boolean).join(" · ")}</span>
                           </span>
                         </span>
                         <StatusPill status={p.status} />
@@ -246,7 +248,10 @@ export default function DashboardPage() {
                         )}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <strong className="block truncate text-ink">{`${a.brand} ${a.model}`.trim() || a.name}</strong>
+                        <span className="flex min-w-0 items-center gap-2">
+                          <strong className="block truncate text-ink">{`${a.brand} ${a.model}`.trim() || a.name}</strong>
+                          {activeClientId === "all" && <ClientTag clientId={db.projects.find((p) => p.id === a.projectId)?.clientId ?? ""} />}
+                        </span>
                         <span className={cn("text-slate-500", n !== null && n < 0 && "text-amber-700")}>
                           {a.status} · {a.qty}× · {n === null ? "ETA to be confirmed" : rel(n)}
                         </span>

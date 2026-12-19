@@ -11,7 +11,7 @@ import { Progress } from "./ui/Progress";
 export function ProjectCard({ project, showClient }: { project: Project; showClient?: boolean }) {
   const { projectProgress, clientName } = useStore();
   return (
-    <Link href={`/projects/${project.id}`} className="card card-hover flex flex-col p-4">
+    <Link href={`/projects/${project.id}`} className="card card-hover flex min-w-0 flex-col p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           {showClient && <div className="mb-0.5 truncate text-[11px] font-medium text-brand-700">{clientName(project.clientId)}</div>}

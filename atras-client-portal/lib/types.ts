@@ -34,6 +34,8 @@ export interface SiteNote {
 export interface Client {
   id: string;
   name: string;
+  /** Compact label used for client badges (e.g. "BRIN"). */
+  shortName?: string;
   industry: string;
   address: string;
   website: string;
