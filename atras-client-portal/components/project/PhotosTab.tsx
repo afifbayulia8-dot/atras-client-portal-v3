@@ -86,7 +86,6 @@ function UploadModal({ open, onClose, onSave }: { open: boolean; onClose: () => 
           {items.map((it) => (
             <motion.div
               key={it.key}
-              layout
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, x: -12 }}
@@ -251,7 +250,7 @@ export function PhotosTab({ project, highlight }: TabProps) {
       {list.length === 0 ? (
         <Empty icon={Camera} title="No photos yet" hint="Site documentation organised by Before, Progress, Rack / Cabling, Finished and Issue / Finding." />
       ) : (
-        <motion.div layout className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
+        <motion.div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
           <AnimatePresence initial={false}>
             {list.map((p) => {
               const cc = db.comments.filter((c) => c.entityType === "photo" && c.entityId === p.id).length;
@@ -259,7 +258,6 @@ export function PhotosTab({ project, highlight }: TabProps) {
                 <motion.button
                   key={p.id}
                   id={`hl-${p.id}`}
-                  layout
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}

@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence } from "framer-motion";
 import { Archive, ArrowLeft, Building2, Clock, MapPin, Pencil, ShieldAlert, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
@@ -70,7 +69,9 @@ function ProjectWorkspace() {
     commercials: db.commercials.filter((i) => i.projectId === project.id).length,
   };
 
-  const setTab = (t: TabId) => router.replace(`/projects/${project.id}?tab=${t}`, { scroll: false });
+  // Shallow URL update via the History API: Next syncs useSearchParams without
+  // re-requesting this dynamic route from the server on every tab tap.
+  const setTab = (t: TabId) => window.history.replaceState(null, "", `/projects/${project.id}?tab=${t}`);
 
   const deleteProject = () => {
     const pid = project.id;
@@ -155,8 +156,7 @@ function ProjectWorkspace() {
 
       <UnderlineTabs layoutId="project-tabs" value={tab} onChange={setTab} tabs={TABS.map((t) => ({ ...t, count: counts[t.id] }))} className="mb-5" />
 
-      <AnimatePresence mode="wait">
-        <FadeSlide k={tab}>
+      <FadeSlide key={tab}>
           {tab === "overview" && <OverviewTab {...props} />}
           {tab === "indent-items" && <IndentTab {...props} />}
           {tab === "permits" && <PermitsTab {...props} />}
@@ -164,8 +164,7 @@ function ProjectWorkspace() {
           {tab === "documents" && <DocumentsTab {...props} />}
           {tab === "commercials" && <CommercialsTab {...props} />}
           {tab === "activity" && <ActivityTab {...props} />}
-        </FadeSlide>
-      </AnimatePresence>
+      </FadeSlide>
 
       <ProjectFormModal open={editOpen} onClose={() => setEditOpen(false)} project={project} />
       <ConfirmDialog

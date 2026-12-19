@@ -18,9 +18,9 @@ import { cn, idr, todayISODate } from "@/lib/utils";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const rise = (i: number) => ({
-  initial: { opacity: 0, y: 18, scale: 0.985, filter: "blur(5px)" },
-  animate: { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" },
-  transition: { duration: 0.7, delay: Math.min(i, 12) * 0.07, ease },
+  initial: { opacity: 0, y: 14 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.45, delay: Math.min(i, 8) * 0.04, ease },
 });
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -131,7 +131,7 @@ export default function DashboardPage() {
             {data.active.length} active project{data.active.length === 1 ? "" : "s"} with PT. Atras Teknologi Inovatif.
           </p>
         </div>
-        <div className="ring-card relative flex items-center gap-4 overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-md">
+        <div className="ring-card relative flex items-center gap-4 overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-4 [@media(hover:hover)]:backdrop-blur-md">
           <ProgressRing value={data.avg} />
           <div>
             <p className="font-semibold">Average progress</p>

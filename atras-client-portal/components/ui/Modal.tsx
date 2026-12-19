@@ -39,11 +39,11 @@ export function Modal({ open, onClose, title, subtitle, children, footer, size =
         <div className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto p-4 sm:p-8">
           <motion.div
             role="presentation"
-            className="fixed inset-0 cursor-pointer bg-ink/40 backdrop-blur-sm"
+            className="fixed inset-0 cursor-pointer bg-ink/45 desk-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
+            transition={{ duration: 0.15 }}
             onClick={onClose}
           />
           <motion.div
@@ -52,8 +52,8 @@ export function Modal({ open, onClose, title, subtitle, children, footer, size =
             initial={{ opacity: 0, y: 14, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
-            transition={{ type: "spring", stiffness: 380, damping: 30 }}
-            className={cn("relative z-10 my-auto w-full", SIZES[size], !bare && "rounded-3xl border border-brand-100 bg-white/95 text-ink shadow-pop backdrop-blur-2xl")}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className={cn("relative z-10 my-auto w-full", SIZES[size], !bare && "rounded-3xl border border-brand-100 bg-white text-ink shadow-pop")}
           >
             {bare ? (
               children

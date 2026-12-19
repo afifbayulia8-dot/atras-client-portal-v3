@@ -25,20 +25,13 @@ export function ProgressRing({ value, size = 120 }: { value: number; size?: numb
   const c = 2 * Math.PI * r;
   return (
     <div className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }}>
-      <svg viewBox="0 0 110 110" className="absolute inset-0 -rotate-90" aria-hidden>
+      <svg viewBox="0 0 110 110" className="absolute inset-0 -rotate-90 [@media(hover:hover)]:drop-shadow-[0_0_6px_rgba(125,211,252,.55)]" aria-hidden>
         <defs>
           <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
             <stop stopColor="#ffffff" />
             <stop offset="1" stopColor="#7dd3fc" />
           </linearGradient>
         </defs>
-        <filter id="ringGlow" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="2.2" result="b" />
-          <feMerge>
-            <feMergeNode in="b" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
         <circle cx="55" cy="55" r={r} fill="none" stroke="rgba(255,255,255,.2)" strokeWidth="8" />
         <motion.circle
           cx="55"
@@ -47,12 +40,11 @@ export function ProgressRing({ value, size = 120 }: { value: number; size?: numb
           fill="none"
           stroke="url(#ring)"
           strokeWidth="8"
-          filter="url(#ringGlow)"
           strokeLinecap="round"
           strokeDasharray={c}
           initial={{ strokeDashoffset: c }}
           animate={{ strokeDashoffset: c * (1 - value / 100) }}
-          transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
         />
       </svg>
       <span className="text-3xl font-bold tracking-tight text-white">

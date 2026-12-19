@@ -91,6 +91,14 @@ export function GlassBars() {
     };
   }, [reduce]);
 
+  /* iOS Safari only applies :active (our scale-[0.98] press feedback) when a
+     touchstart listener exists — without it buttons feel unresponsive to touch. */
+  useEffect(() => {
+    const noop = () => {};
+    document.addEventListener("touchstart", noop, { passive: true });
+    return () => document.removeEventListener("touchstart", noop);
+  }, []);
+
   /* V2 cursor glow on .glass surfaces */
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
@@ -121,7 +129,7 @@ export function GlassBars() {
           >
             {/* soft glass sheen over the whole element */}
             <div
-              className="absolute inset-0 backdrop-blur-[1.5px]"
+              className="absolute inset-0 [@media(hover:hover)]:backdrop-blur-[1.5px]"
               style={{ background: b.dark ? "rgba(255,255,255,0.08)" : "rgba(37,99,235,0.06)" }}
             />
             {/* thin glass bars sweeping left → right */}
@@ -130,7 +138,7 @@ export function GlassBars() {
               return (
                 <motion.span
                   key={i}
-                  className="absolute top-[-20%] h-[140%] backdrop-blur-[3px]"
+                  className="absolute top-[-20%] h-[140%] [@media(hover:hover)]:backdrop-blur-[3px]"
                   style={{
                     width: w,
                     left: 0,

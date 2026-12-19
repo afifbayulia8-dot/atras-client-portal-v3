@@ -135,7 +135,6 @@ export function OverviewTab({ project, highlight }: TabProps) {
               {phases.map((ph, i) => (
                 <motion.li
                   key={ph.id}
-                  layout
                   id={`hl-${ph.id}`}
                   transition={{ type: "spring", stiffness: 400, damping: 34 }}
                   className={cn("relative flex gap-4 rounded-lg pb-5 last:pb-0", hlClass(highlight, ph.id))}

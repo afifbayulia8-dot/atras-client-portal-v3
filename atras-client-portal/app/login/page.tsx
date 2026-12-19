@@ -27,21 +27,25 @@ export default function LoginPage() {
     if (ready && user) router.replace("/dashboard");
   }, [ready, user, router]);
 
+  // Warm up the dashboard route while the user is typing.
+  useEffect(() => {
+    router.prefetch("/dashboard");
+  }, [router]);
+
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    // No artificial delay: credentials are checked instantly and the dashboard
+    // route is already prefetched, so the tap responds immediately on phones.
+    const u = login(email, password);
+    if (!u) {
+      setError("Invalid email or password");
+      setShakeKey((k) => k + 1);
+      return;
+    }
     setLoading(true);
-    setTimeout(() => {
-      const u = login(email, password);
-      setLoading(false);
-      if (!u) {
-        setError("Invalid email or password");
-        setShakeKey((k) => k + 1);
-        return;
-      }
-      toast(`Welcome back, ${u.name}`, "success");
-      router.replace("/dashboard");
-    }, 550);
+    router.replace("/dashboard");
+    toast(`Welcome back, ${u.name}`, "success");
   };
 
   return (

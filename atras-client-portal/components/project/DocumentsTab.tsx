@@ -145,7 +145,6 @@ export function DocumentsTab({ project, highlight }: TabProps) {
                 <motion.div
                   key={d.id}
                   id={`hl-${d.id}`}
-                  layout
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}

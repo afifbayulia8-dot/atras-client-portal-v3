@@ -46,13 +46,12 @@ export function ActivityFeed({ items, showProject = true, limit, layoutId = "act
         <Empty title="No activity yet" hint="Updates, uploads and comments will appear here with exact timestamps." />
       ) : (
         <ol className="relative space-y-1">
-          <AnimatePresence initial={false} mode="popLayout">
+          <AnimatePresence initial={false}>
             {visible.map((a) => {
               const Icon = ICONS[a.category] ?? FolderKanban;
               return (
                 <motion.li
                   key={a.id}
-                  layout
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.98 }}

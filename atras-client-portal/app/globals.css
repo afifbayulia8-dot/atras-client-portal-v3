@@ -30,6 +30,16 @@ html, body { background: #f2f6ff; color: #0a1f5c; @apply antialiased; }
     box-shadow: 0 12px 36px -16px rgba(10,31,92,.28), inset 0 1px 0 #fff;
     transition: border-color .35s, transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s;
   }
+  /* Touch devices: no live backdrop blur (re-blurring under every frame is what made
+     phones feel slow). A slightly more opaque surface keeps the same look. */
+  @media (hover: none), (pointer: coarse) {
+    .glass {
+      -webkit-backdrop-filter: none; backdrop-filter: none;
+      background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(255,255,255,.86));
+    }
+  }
+  .desk-blur-sm { }
+  @media (hover: hover) and (pointer: fine) { .desk-blur-sm { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); } }
   .glass::before {
     content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s;
     background: radial-gradient(340px circle at var(--mx,50%) var(--my,50%), rgba(59,130,246,.14), transparent 62%);

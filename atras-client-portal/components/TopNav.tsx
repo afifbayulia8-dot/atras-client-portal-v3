@@ -42,7 +42,7 @@ function NavTabs({ layoutId }: { layoutId: string }) {
             {active && (
               <motion.span
                 layoutId={`${layoutId}-pill`}
-                className="absolute inset-x-0.5 inset-y-2 rounded-xl border border-white/25 bg-white/15 shadow-[0_8px_24px_-8px_rgba(125,180,255,.6)] backdrop-blur"
+                className="absolute inset-x-0.5 inset-y-2 rounded-xl border border-white/25 bg-white/15 shadow-[0_8px_24px_-8px_rgba(125,180,255,.6)] [@media(hover:hover)]:backdrop-blur"
                 transition={{ type: "spring", stiffness: 420, damping: 32 }}
               />
             )}
