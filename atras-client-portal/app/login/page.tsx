@@ -1,8 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, Eye, EyeOff, Lock, Mail, PlayCircle } from "lucide-react";
-import Link from "next/link";
+import { ArrowLeft, Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Beams } from "@/components/Beams";
@@ -54,12 +53,12 @@ export default function LoginPage() {
         <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="hidden lg:block">
           <BrandLogo tone="white" className="w-56" />
           <p className="mt-10 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-300" /> PT Atras Client Portal
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-300" />
+            <span className="text-sky-300">Client Portal</span>
           </p>
           <h1 className="mt-4 max-w-lg text-[clamp(2rem,3.6vw,3rem)] font-extrabold leading-[1.06] tracking-[-.04em]">
             Transparent delivery, <span className="bg-gradient-to-r from-sky-300 to-white bg-clip-text text-transparent">from assessment to handover.</span>
           </h1>
-          <p className="mt-4 max-w-md text-[15px] text-blue-100/75">Progress, permits, site photos, documents and commercials for every project with PT. Atras Teknologi Inovatif.</p>
         </motion.div>
 
         {/* Form side */}
@@ -88,7 +87,6 @@ export default function LoginPage() {
                   <div>
                     <p className="text-[11px] font-semibold uppercase tracking-[.18em] text-brand-700">PT Atras Teknologi Inovatif</p>
                     <h2 className="mt-1 text-2xl font-extrabold tracking-[-.03em] text-ink">Sign in</h2>
-                    <p className="text-xs text-slate-500">Track your projects with PT. Atras Teknologi Inovatif.</p>
                   </div>
                   <label className="block">
                     <span className="label">Email</span>
@@ -189,11 +187,8 @@ export default function LoginPage() {
             </AnimatePresence>
           </div>
         </div>
-          <div className="mt-5 flex items-center justify-between text-[11px] text-white/45">
+          <div className="mt-5 flex items-center text-[11px] text-white/45">
             <span>© {new Date().getFullYear()} PT. Atras Teknologi Inovatif</span>
-            <Link href="/?intro=1" className="inline-flex items-center gap-1 font-medium text-white/70 transition hover:text-white active:scale-[0.98]">
-              <PlayCircle className="h-3.5 w-3.5" /> Replay Intro
-            </Link>
           </div>
         </motion.div>
       </div>
