@@ -49,11 +49,8 @@ export function GlassBars() {
 
   useEffect(() => {
     if (reduce) return;
-    const onDown = (e: PointerEvent) => {
-      if (e.button !== 0) return;
-      const target = e.target as Element | null;
-      const el = target?.closest?.(SELECTOR);
-      if (!el || el.closest("[data-no-glass]")) return;
+    const burst = (el: Element) => {
+      if (el.closest("[data-no-glass]")) return;
       const r = el.getBoundingClientRect();
       if (r.width < 8 || r.height < 8 || r.width > window.innerWidth * 1.2) return;
       const id = performance.now() + Math.random();
@@ -63,13 +60,41 @@ export function GlassBars() {
       ]);
       window.setTimeout(() => setBursts((b) => b.filter((x) => x.id !== id)), DURATION * 1000 + 120);
     };
-    window.addEventListener("pointerdown", onDown, { capture: true, passive: true });
-    return () => window.removeEventListener("pointerdown", onDown, { capture: true });
+
+    // Mouse/pen: instant feedback on press.
+    // Touch: wait for a real tap (finger lifted without scrolling) so a swipe that
+    // starts on a card doesn't flash, and nothing runs during the scroll gesture.
+    let touchStart: { x: number; y: number; el: Element } | null = null;
+    const onDown = (e: PointerEvent) => {
+      if (e.button !== 0) return;
+      const el = (e.target as Element | null)?.closest?.(SELECTOR);
+      if (!el) return;
+      if (e.pointerType === "touch") touchStart = { x: e.clientX, y: e.clientY, el };
+      else burst(el);
+    };
+    const onUp = (e: PointerEvent) => {
+      if (e.pointerType !== "touch" || !touchStart) return;
+      const moved = Math.hypot(e.clientX - touchStart.x, e.clientY - touchStart.y) > 10;
+      const el = touchStart.el;
+      touchStart = null;
+      if (!moved && el.isConnected) burst(el);
+    };
+    const onCancel = () => (touchStart = null);
+    const opts = { capture: true, passive: true } as const;
+    window.addEventListener("pointerdown", onDown, opts);
+    window.addEventListener("pointerup", onUp, opts);
+    window.addEventListener("pointercancel", onCancel, opts);
+    return () => {
+      window.removeEventListener("pointerdown", onDown, opts);
+      window.removeEventListener("pointerup", onUp, opts);
+      window.removeEventListener("pointercancel", onCancel, opts);
+    };
   }, [reduce]);
 
   /* V2 cursor glow on .glass surfaces */
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
       const el = (e.target as Element | null)?.closest?.(".glass") as HTMLElement | null;
       if (!el) return;
       const r = el.getBoundingClientRect();

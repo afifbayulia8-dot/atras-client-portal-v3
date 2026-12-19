@@ -4,20 +4,25 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
+import { lockScroll } from "@/lib/scrollLock";
 
 export function Drawer({ open, onClose, title, subtitle, children }: { open: boolean; onClose: () => void; title?: React.ReactNode; subtitle?: React.ReactNode; children: React.ReactNode }) {
   useEffect(() => {
     if (!open) return;
     const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", k);
-    return () => window.removeEventListener("keydown", k);
+    const unlock = lockScroll();
+    return () => {
+      window.removeEventListener("keydown", k);
+      unlock();
+    };
   }, [open, onClose]);
   if (typeof document === "undefined") return null;
   return createPortal(
     <AnimatePresence>
       {open && (
         <div className="fixed inset-0 z-[85]">
-          <motion.div className="absolute inset-0 bg-ink/40 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+          <motion.div role="presentation" className="absolute inset-0 cursor-pointer bg-ink/40 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
           <motion.aside
             initial={{ x: "100%" }}
             animate={{ x: 0 }}

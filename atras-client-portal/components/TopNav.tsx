@@ -81,7 +81,7 @@ function ClientSwitcher() {
     <div className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex max-w-[240px] items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold text-white backdrop-blur transition hover:bg-white/20 active:scale-[0.97]"
+        className="inline-flex min-h-8 max-w-[240px] items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold text-white backdrop-blur transition hover:bg-white/20 active:scale-[0.97]"
       >
         {activeClientId === "all" ? <Layers className="h-3.5 w-3.5" /> : <Building2 className="h-3.5 w-3.5" />}
         <span className="truncate">{label}</span>
@@ -121,12 +121,12 @@ function NotificationBell() {
     <div className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="group relative rounded-xl p-2 text-blue-100 transition hover:bg-white/10 hover:text-white active:scale-95"
+        className="group relative grid h-10 w-10 place-items-center rounded-xl text-blue-100 transition hover:bg-white/10 hover:text-white active:scale-95"
         aria-label="Notifications"
       >
         <Bell className="h-[18px] w-[18px] origin-top transition-transform duration-500 group-hover:rotate-[16deg]" />
         {unread > 0 && (
-          <span className="absolute right-1.5 top-1.5 flex h-2 w-2">
+          <span className="absolute right-2.5 top-2.5 flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-300 opacity-70" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-sky-300" />
           </span>
@@ -176,7 +176,7 @@ export function TopNav() {
   return (
     <header className="sticky top-0 z-40 bg-gradient-to-r from-brand-950 via-brand-900 to-[#0c2670] text-white shadow-[0_10px_40px_-20px_rgba(10,31,92,.8)]">
       <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-3 px-4 sm:px-6">
-        <Link href="/dashboard" className="flex shrink-0 items-center gap-2 transition active:scale-[0.97]">
+        <Link href="/dashboard" aria-label="Dashboard" className="-m-2 flex shrink-0 items-center gap-2 p-2 transition active:scale-[0.97]">
           <LogoMark tone="white" className="h-7 lg:hidden" />
           <Wordmark tone="white" className="hidden h-6 lg:block" />
         </Link>

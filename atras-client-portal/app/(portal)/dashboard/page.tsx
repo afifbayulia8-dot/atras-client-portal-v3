@@ -56,11 +56,11 @@ function Steps({ filled }: { filled: number }) {
 function Kpi({ i, icon: Icon, label, value, detail, onClick }: { i: number; icon: React.ComponentType<{ className?: string }>; label: string; value: React.ReactNode; detail: React.ReactNode; onClick: () => void }) {
   return (
     <motion.button {...rise(i)} onClick={onClick} className="card card-hover group flex min-h-[108px] items-start justify-between gap-2 p-4 text-left">
-      <div className="min-w-0">
-        <p className="font-semibold text-slate-500">{label}</p>
-        <p className="mt-1 text-[26px] font-bold leading-tight tracking-tight text-ink tabular-nums">{value}</p>
-        {detail && <div className="mt-1 text-slate-500">{detail}</div>}
-      </div>
+      <span className="block min-w-0">
+        <span className="block font-semibold text-slate-500">{label}</span>
+        <span className="mt-1 block text-[26px] font-bold leading-tight tracking-tight text-ink tabular-nums">{value}</span>
+        {detail && <span className="mt-1 block text-slate-500">{detail}</span>}
+      </span>
       <span className="tint grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-all duration-300 group-hover:-rotate-6 group-hover:scale-110">
         <Icon className="h-[18px] w-[18px]" />
       </span>

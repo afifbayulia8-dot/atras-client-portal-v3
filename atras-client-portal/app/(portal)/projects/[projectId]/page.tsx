@@ -114,7 +114,7 @@ function ProjectWorkspace() {
 
   return (
     <div>
-      <Link href="/projects" className="mb-3 inline-flex items-center gap-1 text-xs font-medium text-slate-500 transition hover:text-brand-800 active:scale-[0.98]">
+      <Link href="/projects" className="-my-2 mb-1 inline-flex items-center gap-1 py-2 text-xs font-medium text-slate-500 transition hover:text-brand-800 active:scale-[0.98]">
         <ArrowLeft className="h-3.5 w-3.5" /> All projects
       </Link>
 

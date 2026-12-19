@@ -37,7 +37,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               <span className="text-slate-700">{t.msg}</span>
               <button
                 onClick={() => setItems((s) => s.filter((x) => x.id !== t.id))}
-                className="ml-1 rounded p-0.5 text-slate-400 transition hover:text-slate-600 active:scale-90"
+                className="-m-1.5 ml-0 rounded p-2 text-slate-400 transition hover:text-slate-600 active:scale-90"
                 aria-label="Dismiss"
               >
                 <X className="h-3.5 w-3.5" />

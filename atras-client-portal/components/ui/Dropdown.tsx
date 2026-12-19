@@ -20,14 +20,16 @@ export function Dropdown({
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
-    const h = (e: MouseEvent) => {
+    // pointerdown (not mousedown): iOS Safari doesn't fire mousedown on non-clickable
+    // areas, so tapping outside never closed the menu on phones.
+    const h = (e: PointerEvent) => {
       if (ref.current && !ref.current.parentElement?.contains(e.target as Node)) onClose();
     };
     const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    document.addEventListener("mousedown", h);
+    document.addEventListener("pointerdown", h);
     window.addEventListener("keydown", k);
     return () => {
-      document.removeEventListener("mousedown", h);
+      document.removeEventListener("pointerdown", h);
       window.removeEventListener("keydown", k);
     };
   }, [open, onClose]);
