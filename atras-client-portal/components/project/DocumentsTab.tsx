@@ -148,21 +148,23 @@ export function DocumentsTab({ project, highlight }: TabProps) {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className={cn("flex flex-wrap items-center gap-3 px-4 py-3 transition hover:bg-slate-50/60", hlClass(highlight, d.id))}
+                  className={cn("flex flex-col gap-3 px-4 py-3 transition hover:bg-slate-50/60 sm:flex-row sm:items-center", hlClass(highlight, d.id))}
                 >
-                  <span className="rounded-lg bg-red-50 p-2 text-red-600"><FileText className="h-5 w-5" /></span>
+                  <div className="flex min-w-0 flex-1 items-start gap-3 sm:items-center">
+                  <span className="shrink-0 rounded-lg bg-red-50 p-2 text-red-600"><FileText className="h-5 w-5" /></span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-sm font-semibold text-slate-800">{d.title}</span>
                       <Badge tone="navy">{d.version}</Badge>
                       <Badge tone="slate">{d.category}</Badge>
                     </div>
-                    <div className="mt-0.5 truncate text-xs text-slate-500">
+                    <div className="mt-0.5 text-xs text-slate-500 sm:truncate">
                       <span className="font-mono">{d.file?.name}</span> · {d.file ? fmtBytes(d.file.size) : "—"} · Uploaded {fmtWIB(d.uploadedAt)} by {d.uploaderName}
                     </div>
                     {d.notes && <div className="mt-0.5 text-xs text-slate-400">{d.notes}</div>}
                   </div>
-                  <div className="flex items-center gap-1">
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1 sm:shrink-0">
                     <FileActions file={d.file} title={`${d.title} ${d.version}`} />
                     <button className="btn btn-ghost btn-sm" onClick={() => setCommentsFor(d)}>
                       <MessageSquare className="h-3.5 w-3.5" /> {cc}

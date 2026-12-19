@@ -62,7 +62,7 @@ export function Modal({ open, onClose, title, subtitle, children, footer, size =
                 {(title || subtitle) && (
                   <div className="flex items-start justify-between gap-4 border-b border-brand-100 px-6 py-5">
                     <div className="min-w-0">
-                      <h3 className="truncate text-lg font-bold tracking-tight text-ink">{title}</h3>
+                      <h3 className="break-words text-lg font-bold tracking-tight text-ink sm:truncate">{title}</h3>
                       {subtitle && <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>}
                     </div>
                     <button onClick={onClose} className="btn btn-ghost btn-sm -mr-2 -mt-1 h-9 w-9 px-0 transition-transform hover:rotate-90" aria-label="Close">

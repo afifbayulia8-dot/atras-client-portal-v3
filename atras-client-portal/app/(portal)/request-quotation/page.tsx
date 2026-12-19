@@ -287,10 +287,10 @@ function RFQDetail({ rfq, onClose }: { rfq: RFQ | null; onClose: () => void }) {
       open={!!rfq}
       onClose={onClose}
       size="xl"
-      title={<span className="flex items-center gap-2">{cur.number} <StatusPill status={cur.status} /> <StatusPill status={cur.urgency} /></span>}
+      title={<span className="flex flex-wrap items-center gap-2">{cur.number} <StatusPill status={cur.status} /> <StatusPill status={cur.urgency} /></span>}
       subtitle={`${cur.title} · ${clientName(cur.clientId)} · by ${cur.createdBy} · ${fmtWIB(cur.createdAt)}`}
     >
-      <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px] [&>*]:min-w-0">
         <div className="space-y-4">
           <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-slate-600">
             <span>Project: {proj ? <Link href={`/projects/${proj.id}`} className="font-medium text-brand-700 hover:underline" onClick={onClose}>{proj.name}</Link> : <b>New Project</b>}</span>

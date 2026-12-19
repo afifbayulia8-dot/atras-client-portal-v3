@@ -177,7 +177,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Your projects + Upcoming arrivals */}
-      <div className="grid gap-4 xl:grid-cols-[1.1fr_1fr]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1.1fr_1fr] [&>*]:min-w-0">
         <motion.section {...rise(5)} className="card p-5 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
             <div>

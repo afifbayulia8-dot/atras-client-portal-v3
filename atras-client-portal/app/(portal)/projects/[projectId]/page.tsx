@@ -120,8 +120,9 @@ function ProjectWorkspace() {
       </Link>
 
       <div className="card mb-5 p-5">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="min-w-0 flex-1">
+        {/* Phones: title block on top, admin actions below (never side by side) */}
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0 sm:flex-1">
             <div className="mb-1.5 flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-medium text-brand-800">
                 <Building2 className="h-3 w-3" /> {clientName(project.clientId)}
@@ -139,7 +140,7 @@ function ProjectWorkspace() {
             </div>
           </div>
           {isAdmin && (
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
               <button onClick={() => setEditOpen(true)} className="btn btn-secondary btn-sm"><Pencil className="h-3.5 w-3.5" /> Edit Project</button>
               <button onClick={toggleArchive} className="btn btn-secondary btn-sm" title={project.status === "Archived" ? "Restore" : "Archive"}>
                 <Archive className="h-3.5 w-3.5" /> {project.status === "Archived" ? "Restore" : "Archive"}

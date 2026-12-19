@@ -13,6 +13,8 @@ a, button, [role="button"], [role="tab"], [role="switch"], label, select, summar
 /* iOS only dispatches click on non-interactive elements that look clickable */
 [role="presentation"], .row-press, .card-hover { cursor: pointer; }
 html, body { background: #f2f6ff; color: #0a1f5c; @apply antialiased; }
+/* Never let decorative layers create sideways scrolling on phones (clip keeps position: sticky working) */
+html, body { overflow-x: clip; }
 
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: #eaf0ff; }
